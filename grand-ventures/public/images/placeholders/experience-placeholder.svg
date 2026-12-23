@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#E8EEF3"/>
+  <circle cx="850" cy="250" r="95" fill="#C5D6E2"/>
+  <path d="M0 620 310 350l210 190 190-240 490 420v80H0v-180Z" fill="#AFC5D3"/>
+  <path d="m0 690 340-210 220 170 235-190 405 300v40H0v-110Z" fill="#8EADBE"/>
+  <rect x="390" y="630" width="420" height="4" rx="2" fill="#55798E"/>
+  <text x="600" y="690" fill="#385A6E" font-family="Arial, sans-serif" font-size="28" text-anchor="middle">Experience image coming soon</text>
+</svg>
