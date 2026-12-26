@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import RouteHeader from "@/components/layout/RouteHeader";
 import ExperienceGrid from "@/components/experiences/ExperienceGrid";
-import { experiences } from "@/data/experiences";
+import { publishedExperiences } from "@/data/experiences";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Experiences",
   description:
     "Browse cultural experiences, Zambezi cruises, scenic flights, adventure activities and safaris listed by Masena Grand Ventures.",
-  alternates: { canonical: "/experiences" },
-};
+  path: "/experiences",
+});
 
 export default function ExperiencesPage() {
   return (
@@ -25,7 +26,7 @@ export default function ExperiencesPage() {
           </p>
         </div>
         <div className="mt-10">
-          <ExperienceGrid experiences={experiences} />
+          <ExperienceGrid experiences={publishedExperiences} />
         </div>
       </section>
     </>

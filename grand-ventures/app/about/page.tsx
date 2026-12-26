@@ -1,21 +1,14 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import RouteHeader from "@/components/layout/RouteHeader";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "About Us",
   description:
     "Discover Masena Grand Ventures, with Victoria Falls and Livingstone experiences, Zambezi activities, safaris and transfer options.",
-  alternates: { canonical: "/about" },
-  openGraph: {
-    type: "website",
-    title: "About Masena Grand Ventures",
-    url: "/about",
-    description:
-      "Explore Victoria Falls and the surrounding region through experiences, safaris and transfer options listed by Masena Grand Ventures.",
-  },
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

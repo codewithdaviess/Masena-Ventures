@@ -4,20 +4,14 @@ import ExperienceCard, {
 } from "@/components/experiences/ExperienceCard";
 import RouteHeader from "@/components/layout/RouteHeader";
 import { transfers } from "@/data/transfers";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Transfers",
   description:
     "Explore private airport and cross-border transfer options between Victoria Falls, Livingstone and Kazungula with Masena Grand Ventures.",
-  alternates: { canonical: "/transfers" },
-  openGraph: {
-    type: "website",
-    title: "Victoria Falls and Cross-Border Transfers",
-    url: "/transfers",
-    description:
-      "View transfer options for Victoria Falls Airport, Livingstone and Kazungula. Contact Masena Grand Ventures to confirm current details.",
-  },
-};
+  path: "/transfers",
+});
 
 export default function TransfersPage() {
   const categories = Array.from(

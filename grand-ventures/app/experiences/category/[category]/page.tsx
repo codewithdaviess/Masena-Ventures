@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import ExperienceGrid from "@/components/experiences/ExperienceGrid";
 import RouteHeader from "@/components/layout/RouteHeader";
 import { experienceCategories } from "../../experience-categories";
-import { experiences } from "@/data/experiences";
+import { publishedExperiences } from "@/data/experiences";
+import { createPageMetadata } from "@/lib/seo";
 
 type ExperienceCategoryPageProps = {
   params: Promise<{ category: string }>;
@@ -22,15 +23,15 @@ export async function generateMetadata({
     (item) => item.slug === categorySlug,
   );
 
-  return {
-    title: category?.name ?? "Experience category",
-    description: category
-      ? `Browse ${category.name.toLowerCase()} experiences listed by Masena Grand Ventures in Victoria Falls and the surrounding region.`
-      : "Browse experiences listed by Masena Grand Ventures.",
-    ...(category && {
-      alternates: { canonical: `/experiences/category/${category.slug}` },
-    }),
-  };
+  if (!category) {
+    return { title: "Experience category" };
+  }
+
+  return createPageMetadata({
+    title: `${category.name} Experiences`,
+    description: `Browse ${category.name.toLowerCase()} experiences listed by Masena Grand Ventures in Victoria Falls and the surrounding region.`,
+    path: `/experiences/category/${category.slug}`,
+  });
 }
 
 export default async function ExperienceCategoryPage({
@@ -45,7 +46,7 @@ export default async function ExperienceCategoryPage({
     notFound();
   }
 
-  const categoryExperiences = experiences.filter(
+  const categoryExperiences = publishedExperiences.filter(
     (experience) => experience.category === category.slug,
   );
 

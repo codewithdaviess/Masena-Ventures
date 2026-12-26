@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import RouteHeader from "@/components/layout/RouteHeader";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Privacy Policy",
   description:
     "Read how Masena Grand Ventures handles submitted experience reviews and review moderation.",
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

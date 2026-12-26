@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
 import { experienceCategories } from "@/app/experiences/experience-categories";
 import { destinations } from "@/data/destinations";
-import { experiences } from "@/data/experiences";
-import { SITE_URL } from "@/lib/site";
+import { publishedExperiences } from "@/data/experiences";
+import { SITE_CONTENT_UPDATED_AT, SITE_URL } from "@/lib/site";
 
 const publicRoutes = [
   "/",
@@ -17,22 +17,42 @@ const publicRoutes = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const categoryRoutes = experienceCategories
     .filter((category) =>
-      experiences.some((experience) => experience.category === category.slug),
+      publishedExperiences.some(
+        (experience) => experience.category === category.slug,
+      ),
     )
     .map((category) => `/experiences/category/${category.slug}`);
-  const experienceRoutes = experiences.map(
-    (experience) => `/experiences/${experience.slug}`,
-  );
+  const experienceRoutes = publishedExperiences.map((experience) => ({
+    route: `/experiences/${experience.slug}`,
+    lastModified: experience.updatedAt ?? SITE_CONTENT_UPDATED_AT,
+    images: [new URL(experience.image, SITE_URL).toString()],
+  }));
   const destinationRoutes = destinations.map(
     (destination) => `/destinations/${destination.slug}`,
   );
 
-  return [
-    ...publicRoutes,
-    ...destinationRoutes,
-    ...categoryRoutes,
-    ...experienceRoutes,
-  ].map((route) => ({
+  const routes: Array<{
+    route: string;
+    priority: number;
+    lastModified?: string | Date;
+    images?: string[];
+  }> = [
+    ...publicRoutes.map((route) => ({ route, priority: route === "/" ? 1 : 0.7 })),
+    ...destinationRoutes.map((route) => ({ route, priority: 0.8 })),
+    ...categoryRoutes.map((route) => ({ route, priority: 0.7 })),
+    ...experienceRoutes.map(({ route, lastModified, images }) => ({
+      route,
+      lastModified,
+      images,
+      priority: 0.9,
+    })),
+  ];
+
+  return routes.map(({ route, lastModified = SITE_CONTENT_UPDATED_AT, images, priority }) => ({
     url: new URL(route, SITE_URL).toString(),
+    lastModified,
+    changeFrequency: "monthly" as const,
+    priority,
+    ...(images ? { images } : {}),
   }));
 }

@@ -1,6 +1,15 @@
 "use client";
 
 import { useState, type FormEvent, type FocusEvent } from "react";
+import type { Destination } from "@/data/destinations";
+import type { ExperienceCatalogItem } from "@/data/experience-catalog";
+import type { Transfer } from "@/data/transfers";
+
+type ContactEnquiryFormProps = {
+  experiences: ExperienceCatalogItem[];
+  transfers: Transfer[];
+  destinations: Destination[];
+};
 
 function formatDateForInput(date: Date) {
   const year = date.getFullYear();
@@ -20,7 +29,11 @@ function getDateValues() {
   };
 }
 
-export default function ContactEnquiryForm() {
+export default function ContactEnquiryForm({
+  experiences,
+  transfers,
+  destinations,
+}: ContactEnquiryFormProps) {
   const [minimumDate, setMinimumDate] = useState("");
   const [defaultDate, setDefaultDate] = useState("");
 
@@ -88,6 +101,41 @@ export default function ContactEnquiryForm() {
           />
         </label>
       </div>
+
+      <label className="grid gap-2 text-sm font-medium text-foreground">
+        Product of interest
+        <select
+          name="product"
+          required
+          defaultValue=""
+          className="min-h-12 w-full rounded-xs border border-border bg-white px-4 py-3 text-sm font-normal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+        >
+          <option value="" disabled>
+            Select an experience, transfer or destination
+          </option>
+          <optgroup label="Experiences">
+            {experiences.map((experience) => (
+              <option key={experience.slug} value={experience.title}>
+                {experience.title}
+              </option>
+            ))}
+          </optgroup>
+          <optgroup label="Transfers">
+            {transfers.map((transfer) => (
+              <option key={transfer.slug} value={transfer.name}>
+                {transfer.name}
+              </option>
+            ))}
+          </optgroup>
+          <optgroup label="Destinations">
+            {destinations.map((destination) => (
+              <option key={destination.slug} value={destination.name}>
+                {destination.name}
+              </option>
+            ))}
+          </optgroup>
+        </select>
+      </label>
 
       <label className="grid gap-2 text-sm font-medium text-foreground">
         Preferred travel date

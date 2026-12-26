@@ -8,7 +8,9 @@ import ExperienceEnquiry from "@/components/experiences/ExperienceEnquiry";
 import ExperienceGallery from "@/components/experiences/ExperienceGallery";
 import ExperienceReviews from "@/components/experiences/ExperienceReviews";
 import ExperienceSections from "@/components/experiences/ExperienceSections";
-import { experiences } from "@/data/experiences";
+import JsonLd from "@/components/seo/JsonLd";
+import { publishedExperiences } from "@/data/experiences";
+import { absoluteUrl, breadcrumbJsonLd, createPageMetadata } from "@/lib/seo";
 
 // This route reads the URL to select its experience. Render it as a blocking
 // route instead of requiring the param read to be streamed through Suspense.
@@ -19,38 +21,63 @@ type ExperiencePageProps = {
 };
 
 export function generateStaticParams() {
-  return experiences.map((experience) => ({ slug: experience.slug }));
+  return publishedExperiences.map((experience) => ({ slug: experience.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: ExperiencePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const experience = experiences.find((item) => item.slug === slug);
+  const experience = publishedExperiences.find((item) => item.slug === slug);
 
-  return {
-    title: experience?.title ?? "Experience",
-    description: experience
-      ? `Explore ${experience.title} with Masena Grand Ventures. Contact us for availability and booking information.`
-      : "Explore experiences listed by Masena Grand Ventures in Victoria Falls and the surrounding region.",
-    ...(experience && {
-      alternates: { canonical: `/experiences/${experience.slug}` },
-    }),
-  };
+  if (!experience) {
+    return { title: "Experience" };
+  }
+
+  return createPageMetadata({
+    title: experience.seo.metaTitle,
+    description: experience.seo.metaDescription,
+    path: `/experiences/${experience.slug}`,
+    image: experience.image,
+  });
 }
 
 export default async function ExperiencePage({
   params,
 }: ExperiencePageProps) {
   const { slug } = await params;
-  const experience = experiences.find((item) => item.slug === slug);
+  const experience = publishedExperiences.find((item) => item.slug === slug);
 
   if (!experience) {
     notFound();
   }
 
+  const path = `/experiences/${experience.slug}`;
+  const experienceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TouristTrip",
+    name: experience.title,
+    description: experience.description,
+    url: absoluteUrl(path),
+    image: absoluteUrl(experience.image),
+    touristType: experience.tags,
+    provider: {
+      "@type": "TravelAgency",
+      name: "Masena Grand Ventures",
+      url: absoluteUrl("/"),
+    },
+  };
+
   return (
     <div className="mx-auto w-full max-w-6xl px-5 pb-16 pt-28 sm:px-8 sm:pt-32 lg:px-12">
+      <JsonLd data={experienceJsonLd} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Experiences", path: "/experiences" },
+          { name: experience.title },
+        ])}
+      />
       <div className="mb-10 hidden sm:block">
         <Suspense
           fallback={

@@ -3,9 +3,11 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import ExperienceCard from "@/components/experiences/ExperienceCard";
 import RouteHeader from "@/components/layout/RouteHeader";
+import JsonLd from "@/components/seo/JsonLd";
 import { destinations } from "@/data/destinations";
-import { experiences } from "@/data/experiences";
+import { publishedExperiences } from "@/data/experiences";
 import { offers } from "@/data/offers";
+import { absoluteUrl, breadcrumbJsonLd, createPageMetadata } from "@/lib/seo";
 
 type DestinationPageProps = {
   params: Promise<{ slug: string }>;
@@ -21,15 +23,16 @@ export async function generateMetadata({
   const { slug } = await params;
   const destination = destinations.find((item) => item.slug === slug);
 
-  return {
-    title: destination?.name ?? "Destination",
-    description:
-      destination?.description ??
-      "Explore destinations and travel experiences with Masena Grand Ventures.",
-    ...(destination && {
-      alternates: { canonical: `/destinations/${destination.slug}` },
-    }),
-  };
+  if (!destination) {
+    return { title: "Destination" };
+  }
+
+  return createPageMetadata({
+    title: `${destination.name} Travel Experiences`,
+    description: destination.description,
+    path: `/destinations/${destination.slug}`,
+    image: destination.image,
+  });
 }
 
 export default async function DestinationPage({
@@ -42,8 +45,18 @@ export default async function DestinationPage({
     notFound();
   }
 
+  const path = `/destinations/${destination.slug}`;
+  const destinationJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: `${destination.name} Travel Experiences`,
+    description: destination.description,
+    url: absoluteUrl(path),
+    primaryImageOfPage: absoluteUrl(destination.image),
+  };
+
   const locationSet = new Set(destination.experienceLocations);
-  const destinationExperiences = experiences.filter((experience) =>
+  const destinationExperiences = publishedExperiences.filter((experience) =>
     locationSet.has(experience.location),
   );
   const destinationOffers = offers.filter((offer) =>
@@ -52,6 +65,14 @@ export default async function DestinationPage({
 
   return (
     <>
+      <JsonLd data={destinationJsonLd} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Destinations", path: "/destinations" },
+          { name: destination.name },
+        ])}
+      />
       <RouteHeader
         title={destination.name}
         description={destination.description}

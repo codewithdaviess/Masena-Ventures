@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import ContactEnquiryForm from "@/components/contact/ContactEnquiryForm";
 import RouteHeader from "@/components/layout/RouteHeader";
+import { destinations } from "@/data/destinations";
+import { experienceCatalog } from "@/data/experience-catalog";
+import { transfers } from "@/data/transfers";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Contact Us",
   description:
     "Contact Masena Grand Ventures about your travel plans and experiences in Victoria Falls.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
@@ -46,7 +50,11 @@ export default function ContactPage() {
               </address>
             </header>
 
-            <ContactEnquiryForm />
+            <ContactEnquiryForm
+              experiences={experienceCatalog}
+              transfers={transfers}
+              destinations={destinations}
+            />
           </div>
         </div>
       </section>

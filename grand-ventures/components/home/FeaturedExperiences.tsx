@@ -1,7 +1,7 @@
 import ExperienceCard from "@/components/experiences/ExperienceCard";
-import { experiences } from "@/data/experiences";
+import { publishedExperiences } from "@/data/experiences";
 
-const featuredExperiences = experiences.filter(
+const featuredExperiences = publishedExperiences.filter(
   (experience) => experience.featured,
 ).slice(0, 6);
 

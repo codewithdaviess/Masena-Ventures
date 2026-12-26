@@ -22,6 +22,13 @@ export type Experience = ExperienceCardData & {
   meetingPoint: string;
   pickup: string;
   faqs: ExperienceFAQ[];
+  seo: {
+    metaTitle: string;
+    metaDescription: string;
+    keywords: string[];
+  };
+  published: boolean;
+  updatedAt?: string;
 };
 
 export function experienceTagSlug(tag: string) {
@@ -39,12 +46,12 @@ export const experiences: Experience[] = experienceCatalog.map((item) => {
 
   return {
     ...item,
+    published: item.published ?? true,
     featured: item.featured ?? false,
     galleryImages,
     galleryImageAlts: galleryImages.map(() => imageAlt),
     rating: null,
     reviewCount: 0,
-    duration: "To be confirmed",
     minimumPassengers: 1,
     price:
       item.pricing.priceFrom === null
@@ -53,14 +60,14 @@ export const experiences: Experience[] = experienceCatalog.map((item) => {
     image: galleryImages[0],
     imageAlt,
     description: item.summary,
-    experienceType: "Experience details to be confirmed",
-    highlights: [],
-    included: [],
-    excluded: [],
+    experienceType: item.category,
     itinerary: [],
-    requirements: [],
     meetingPoint: "To be confirmed",
     pickup: "To be confirmed",
     faqs: [],
   };
 });
+
+export const publishedExperiences = experiences.filter(
+  (experience) => experience.published,
+);

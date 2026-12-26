@@ -3,13 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import RouteHeader from "@/components/layout/RouteHeader";
 import { destinations } from "@/data/destinations";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Destinations",
   description:
     "Explore Victoria Falls, Livingstone, Chobe and Hwange through Masena Grand Ventures' experiences and travel offers.",
-  alternates: { canonical: "/destinations" },
-};
+  path: "/destinations",
+});
 
 export default function DestinationsPage() {
   return (

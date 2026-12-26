@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
+import JsonLd from "@/components/seo/JsonLd";
+import { SITE_NAME } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: SITE_URL,
-  applicationName: "Masena Grand Ventures",
+  applicationName: SITE_NAME,
   title: {
-    default: "Masena Grand Ventures",
-    template: "%s | Masena Grand Ventures",
+    default: SITE_NAME,
+    template: `%s | ${SITE_NAME}`,
   },
   description:
     "Explore Victoria Falls and the surrounding region with Masena Grand Ventures. Browse cultural experiences, Zambezi activities, safaris and transfer options.",
@@ -26,7 +28,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    siteName: "Masena Grand Ventures",
+    siteName: SITE_NAME,
     url: "/",
     title: "Masena Grand Ventures",
     description:
@@ -58,14 +60,23 @@ const organizationJsonLd = {
   },
 };
 
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_NAME,
+  url: SITE_URL.toString(),
+  publisher: {
+    "@type": "TravelAgency",
+    name: SITE_NAME,
+  },
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-        />
+        <JsonLd data={organizationJsonLd} />
+        <JsonLd data={websiteJsonLd} />
         <Navbar />
         <main className="flex flex-1 flex-col">{children}</main>
         <Footer />

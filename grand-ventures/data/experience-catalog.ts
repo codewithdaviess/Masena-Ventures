@@ -40,6 +40,8 @@ export type ExperienceCatalogItem = {
   };
 
   featured?: boolean;
+  published?: boolean;
+  updatedAt?: string;
 };
 
 export const experienceCatalog: ExperienceCatalogItem[] = [

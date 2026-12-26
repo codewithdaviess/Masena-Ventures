@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ExperienceGrid from "@/components/experiences/ExperienceGrid";
 import RouteHeader from "@/components/layout/RouteHeader";
-import { experiences, experienceTagSlug } from "@/data/experiences";
+import { publishedExperiences, experienceTagSlug } from "@/data/experiences";
 
 type ExperienceHighlightPageProps = {
   params: Promise<{ highlight: string }>;
@@ -10,7 +10,7 @@ type ExperienceHighlightPageProps = {
 
 export function generateStaticParams() {
   const highlights = new Set(
-    experiences.flatMap((experience) =>
+    publishedExperiences.flatMap((experience) =>
       experience.tags.map(experienceTagSlug),
     ),
   );
@@ -22,7 +22,7 @@ export async function generateMetadata({
   params,
 }: ExperienceHighlightPageProps): Promise<Metadata> {
   const { highlight: highlightSlug } = await params;
-  const highlight = experiences
+  const highlight = publishedExperiences
     .flatMap((experience) => experience.tags)
     .find((tag) => experienceTagSlug(tag) === highlightSlug);
 
@@ -42,7 +42,7 @@ export default async function ExperienceHighlightPage({
   params,
 }: ExperienceHighlightPageProps) {
   const { highlight: highlightSlug } = await params;
-  const matchingExperiences = experiences.filter((experience) =>
+  const matchingExperiences = publishedExperiences.filter((experience) =>
     experience.tags.some(
       (tag) => experienceTagSlug(tag) === highlightSlug,
     ),
