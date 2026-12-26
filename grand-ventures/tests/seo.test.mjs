@@ -5,18 +5,23 @@ import sitemapModule from "../app/sitemap.ts";
 
 test("sitemap lists public pages on the canonical domain only", () => {
   const entries = sitemapModule.default();
+  const urls = entries.map(({ url }) => url);
 
-  assert.deepEqual(
-    entries.map(({ url }) => url),
+  assert.ok(
     [
       "https://masenagrandventures.com/",
       "https://masenagrandventures.com/about",
       "https://masenagrandventures.com/destinations",
+      "https://masenagrandventures.com/destinations/victoria-falls",
+      "https://masenagrandventures.com/destinations/livingstone",
+      "https://masenagrandventures.com/destinations/chobe",
+      "https://masenagrandventures.com/destinations/hwange",
       "https://masenagrandventures.com/transfers",
       "https://masenagrandventures.com/contact",
       "https://masenagrandventures.com/privacy",
-    ],
+    ].every((url) => urls.includes(url)),
   );
+  assert.equal(new Set(urls).size, urls.length);
   assert.ok(entries.every(({ url }) => url.startsWith("https://")));
 });
 

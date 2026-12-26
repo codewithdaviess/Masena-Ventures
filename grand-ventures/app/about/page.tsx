@@ -43,16 +43,48 @@ export default function AboutPage() {
           </p>
         </section>
 
-        <figure className="mx-auto mt-12 max-w-5xl overflow-hidden rounded-xs">
-          <Image
-            src="/images/experiences/about-us.jpeg"
-            alt="Guests and a Masena Grand Ventures guide overlooking Victoria Falls"
-            width={1600}
-            height={1200}
-            sizes="(min-width: 1024px) 64rem, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"
-            className="h-auto w-full object-cover"
-          />
-        </figure>
+        <section
+          aria-label="Masena Grand Ventures at a glance"
+          className="mx-auto mt-14 grid max-w-5xl grid-cols-2 gap-px overflow-hidden rounded-xs bg-border md:grid-cols-4"
+        >
+          {[
+            {
+              value: "500+",
+              label: "Happy Travellers",
+              description: "Guests who have experienced our journeys.",
+            },
+            {
+              value: "17+",
+              label: "Years of Experience",
+              description: "Experience in tourism and travel.",
+            },
+            {
+              value: "20+",
+              label: "Tour Experiences",
+              description: "Activities, excursions and unforgettable journeys.",
+            },
+            {
+              value: "2",
+              label: "Countries Explored",
+              description: "Experiences across Zimbabwe and Zambia.",
+            },
+          ].map((stat) => (
+            <div
+              key={stat.label}
+              className="bg-background px-5 py-8 text-center sm:px-6 sm:py-10"
+            >
+              <p className="text-3xl font-bold text-brand-blue sm:text-4xl">
+                {stat.value}
+              </p>
+              <h2 className="mt-3 text-base font-bold text-foreground">
+                {stat.label}
+              </h2>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                {stat.description}
+              </p>
+            </div>
+          ))}
+        </section>
 
         <section
           aria-labelledby="what-we-list"

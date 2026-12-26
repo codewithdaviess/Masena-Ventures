@@ -3,32 +3,7 @@
 import Image from "next/image";
 import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-
-type PromotionalBadge =
-  | "Bestseller"
-  | "Most Popular"
-  | "Trending"
-  | "Special Offer"
-  | "Limited Availability"
-  | "Best Value"
-  | "New Experience"
-  | "Editor's Pick"
-  | "Guest Favourite"
-  | "Flash Sale"
-  | "Early Bird Deal"
-  | "Must-Do Experience";
-
-type BadgeTone = "green" | "gold" | "blue" | "orange";
-
-type Offer = {
-  title: string;
-  duration: string;
-  price: string;
-  badge: PromotionalBadge;
-  badgeTone: BadgeTone;
-  image: string;
-  imageAlt: string;
-};
+import { offers, type BadgeTone } from "@/data/offers";
 
 const badgeToneClasses: Record<BadgeTone, string> = {
   green: "bg-brand-green text-white",
@@ -36,45 +11,6 @@ const badgeToneClasses: Record<BadgeTone, string> = {
   blue: "bg-brand-blue text-white",
   orange: "bg-orange-700 text-white",
 };
-
-const offers: Offer[] = [
-  {
-    title: "Victoria Falls Adventure Escape",
-    duration: "4 days / 3 nights",
-    price: "$499 per person",
-    badge: "Must-Do Experience",
-    badgeTone: "green",
-    image: "/images/experiences/victoria-falls-adventure-escape.webp",
-    imageAlt: "Adventure experiences around Victoria Falls",
-  },
-  {
-    title: "Victoria Falls & Chobe",
-    duration: "4 days / 3 nights",
-    price: "$699 per person",
-    badge: "Bestseller",
-    badgeTone: "gold",
-    image: "/images/experiences/victoria-falls-chobe-escape.webp",
-    imageAlt: "Victoria Falls and Chobe safari scenery",
-  },
-  {
-    title: "Hwange Wildlife Journey",
-    duration: "4 days / 3 nights",
-    price: "$549 per person",
-    badge: "Trending",
-    badgeTone: "blue",
-    image: "/images/experiences/victoria-falls-hwange.webp",
-    imageAlt: "Wildlife safari in the Hwange region",
-  },
-  {
-    title: "Zambezi River Moments",
-    duration: "4 days / 3 nights",
-    price: "$299 per person",
-    badge: "Special Offer",
-    badgeTone: "orange",
-    image: "/images/experiences/experience-sunset-dinner-cruise-1.webp",
-    imageAlt: "Dinner cruise on the Zambezi River at sunset",
-  },
-];
 
 function OfferCards({ duplicate = false }: { duplicate?: boolean }) {
   return (
@@ -252,18 +188,17 @@ export default function OffersCarousel() {
   return (
     <section
       aria-labelledby="home-offers-heading"
-      className="w-full overflow-hidden bg-white py-14 text-white sm:py-16"
+      className="w-full overflow-hidden py-14 text-white sm:py-16"
     >
-      <header className="mx-auto mb-8 w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+      <header className="mx-auto mb-10 w-full max-w-7xl px-5 text-left sm:px-8 lg:px-12">
         <h2
           id="home-offers-heading"
-          className="mt-3 text-lg font-bold text-foreground sm:text-2xl"
+          className="text-lg font-bold text-foreground sm:text-2xl"
         >
           Offers &amp; tailor-made packages
         </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-secondary">
-          Find inspiration for your Victoria Falls journey. Get in touch to
-          shape an itinerary around your dates and interests.
+        <p className="mt-3 text-sm font-medium text-secondary">
+          Find inspiration for your Victoria Falls journey.
         </p>
         <button
           type="button"

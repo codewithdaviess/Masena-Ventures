@@ -29,15 +29,15 @@ export default function HomeReviews() {
       className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 lg:px-12"
     >
       <header className="mb-8">
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-blue">
-          Sample testimonials
-        </p>
         <h2
-          id="home-reviews-heading"
-          className="mt-2 text-2xl font-bold text-foreground sm:text-3xl"
+          id="home-offers-heading"
+          className="text-lg font-bold text-foreground sm:text-2xl"
         >
-          Guest reviews
+          Testimonials &amp; Reviews
         </h2>
+        <p className="mt-3 text-sm font-medium text-secondary">
+          Find inspiration for your Victoria Falls journey.
+        </p>
       </header>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">

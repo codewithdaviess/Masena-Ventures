@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { experienceCategories } from "@/app/experiences/experience-categories";
+import { destinations } from "@/data/destinations";
 import { experiences } from "@/data/experiences";
 import { SITE_URL } from "@/lib/site";
 
@@ -22,8 +23,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const experienceRoutes = experiences.map(
     (experience) => `/experiences/${experience.slug}`,
   );
+  const destinationRoutes = destinations.map(
+    (destination) => `/destinations/${destination.slug}`,
+  );
 
-  return [...publicRoutes, ...categoryRoutes, ...experienceRoutes].map((route) => ({
+  return [
+    ...publicRoutes,
+    ...destinationRoutes,
+    ...categoryRoutes,
+    ...experienceRoutes,
+  ].map((route) => ({
     url: new URL(route, SITE_URL).toString(),
   }));
 }

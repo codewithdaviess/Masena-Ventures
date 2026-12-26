@@ -29,10 +29,6 @@ export default function ContactPage() {
               >
                 Let’s plan your journey.
               </h2>
-              <p className="mx-auto mt-6 max-w-xl text-base leading-7 text-muted-foreground">
-                Tell us a little about your plans, and our team will help you
-                take the next step.
-              </p>
               <address className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm not-italic text-muted-foreground">
                 <span>4899 Chinotimba (Chinotimba Township), Victoria Falls, Matabeleland North Province, Zimbabwe</span>
                 <a

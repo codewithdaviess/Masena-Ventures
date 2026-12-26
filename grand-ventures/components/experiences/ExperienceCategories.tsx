@@ -10,7 +10,7 @@ export default function ExperienceCategories() {
         <h2 className="text-lg font-bold text-foreground sm:text-2xl">
           Experience Categories
         </h2>
-        <p className="mt-3 text-sm font-semibold text-secondary">
+        <p className="mt-3 text-sm font-medium text-secondary">
           Find your next unforgettable experience.
         </p>
       </header>
