@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import RouteHeader from "@/components/layout/RouteHeader";
 
@@ -41,6 +42,17 @@ export default function AboutPage() {
             cruises to scenic flights, safaris and private transfers.
           </p>
         </section>
+
+        <figure className="mx-auto mt-12 max-w-5xl overflow-hidden rounded-xs">
+          <Image
+            src="/images/experiences/about-us.jpeg"
+            alt="Guests and a Masena Grand Ventures guide overlooking Victoria Falls"
+            width={1600}
+            height={1200}
+            sizes="(min-width: 1024px) 64rem, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"
+            className="h-auto w-full object-cover"
+          />
+        </figure>
 
         <section
           aria-labelledby="what-we-list"

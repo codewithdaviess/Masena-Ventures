@@ -69,6 +69,7 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     excluded: ["Hotel transfers", "Personal drinks", "Personal expenses"],
     requirements: ["Advance reservation recommended"],
     availability: "Evening experience; confirm operating dates.",
+    featured: true,
     seo: {
       metaTitle: "Boma Dinner & Drum Show | Victoria Falls",
       metaDescription: "Experience traditional Zimbabwean dining, African drumming and cultural entertainment at The Boma in Victoria Falls.",
@@ -201,6 +202,7 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     excluded: ["River fees if not included", "Transfers unless confirmed"],
     requirements: ["Suitable for most travellers"],
     availability: "Daily departures subject to weather and river conditions.",
+    featured: true,
     seo: {
       metaTitle: "Zambezi River Boat Cruise | Victoria Falls",
       metaDescription: "Discover the Zambezi River on a scenic boat cruise from Victoria Falls with beautiful landscapes and wildlife sightings.",
@@ -1124,6 +1126,7 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     excluded: ["National park entrance fee", "Transfers unless confirmed", "Personal expenses"],
     requirements: ["Comfortable walking shoes recommended", "Rain protection recommended"],
     availability: "Generally available daily, subject to park operating hours.",
+    featured: true,
     seo: {
       metaTitle: "Victoria Falls Guided Walking Tour | Zimbabwe",
       metaDescription: "Explore the Zimbabwean rainforest on a guided Victoria Falls walking tour with spectacular waterfall viewpoints.",

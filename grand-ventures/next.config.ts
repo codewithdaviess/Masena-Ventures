@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   // Permit testing the development server from devices on the local network.
-  allowedDevOrigins: ["192.168.0.11"],
+  allowedDevOrigins: ["192.168.0.9"],
 
   images: {
     qualities: [70, 75],

@@ -8,7 +8,6 @@ export const metadata: Metadata = {
   description:
     "Browse cultural experiences, Zambezi cruises, scenic flights, adventure activities and safaris listed by Masena Grand Ventures.",
   alternates: { canonical: "/experiences" },
-  robots: { index: false, follow: true },
 };
 
 export default function ExperiencesPage() {

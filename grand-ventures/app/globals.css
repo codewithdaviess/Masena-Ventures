@@ -107,3 +107,57 @@ h5,
 h6 {
   font-family: "Rufina", Georgia, serif;
 }
+
+.home-offers-viewport {
+  overflow-x: auto;
+  overflow-y: hidden;
+  cursor: grab;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
+}
+
+.home-offers-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.home-offers-viewport.is-playing:not(.is-interacting) {
+  scroll-snap-type: none;
+}
+
+.home-offers-viewport.is-interacting {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.home-offers-track {
+  display: flex;
+  width: max-content;
+}
+
+.home-offers-group {
+  display: flex;
+  flex: none;
+  gap: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.home-offer-card {
+  position: relative;
+  display: flex;
+  width: min(22rem, calc(100vw - 2rem));
+  height: 23rem;
+  flex: none;
+  overflow: hidden;
+  border-radius: 0.25rem;
+  background: #263b32;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 640px) {
+  .home-offer-card {
+    width: 22rem;
+    height: 25rem;
+  }
+}

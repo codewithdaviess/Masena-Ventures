@@ -29,7 +29,6 @@ export async function generateMetadata({
       : "Browse experiences listed by Masena Grand Ventures.",
     ...(category && {
       alternates: { canonical: `/experiences/category/${category.slug}` },
-      robots: { index: false, follow: true },
     }),
   };
 }

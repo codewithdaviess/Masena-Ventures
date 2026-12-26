@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
+import HomeAbout from "@/components/home/HomeAbout";
 import ExperienceCategories from "@/components/experiences/ExperienceCategories";
 import FeaturedExperiences from "@/components/home/FeaturedExperiences";
+import HomeReviews from "@/components/home/HomeReviews";
+import OffersCarousel from "@/components/home/OffersCarousel";
 
 export const metadata: Metadata = {
   title: "Victoria Falls Experiences, Safaris & Transfers",
@@ -15,7 +18,10 @@ export default function Home() {
     <>
       <Hero />
       <ExperienceCategories />
+      <HomeAbout />
       <FeaturedExperiences />
+      <OffersCarousel />
+      <HomeReviews />
     </>
   );
 }

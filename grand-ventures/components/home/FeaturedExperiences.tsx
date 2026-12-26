@@ -3,7 +3,7 @@ import { experiences } from "@/data/experiences";
 
 const featuredExperiences = experiences.filter(
   (experience) => experience.featured,
-);
+).slice(0, 6);
 
 export default function FeaturedExperiences() {
   if (featuredExperiences.length === 0) {

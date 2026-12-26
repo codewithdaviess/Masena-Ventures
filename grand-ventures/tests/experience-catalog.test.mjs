@@ -10,6 +10,12 @@ test("catalog contains the 37 supplied activity experiences", () => {
   assert.equal(new Set(experienceCatalog.map((item) => item.slug)).size, 37);
 });
 
+test("home featured activities contain exactly six cards", () => {
+  const featured = experiences.filter((experience) => experience.featured).slice(0, 6);
+
+  assert.equal(featured.length, 6);
+});
+
 test("catalog entries use existing experience categories and preserve names", () => {
   const categorySlugs = new Set(experienceCategories.map(({ slug }) => slug));
   assert.ok(experienceCatalog.every((item) => categorySlugs.has(item.category)));

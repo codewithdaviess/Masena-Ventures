@@ -35,7 +35,6 @@ export async function generateMetadata({
       : "Explore experiences listed by Masena Grand Ventures in Victoria Falls and the surrounding region.",
     ...(experience && {
       alternates: { canonical: `/experiences/${experience.slug}` },
-      robots: { index: false, follow: true },
     }),
   };
 }
