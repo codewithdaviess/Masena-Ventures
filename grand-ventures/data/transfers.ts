@@ -8,6 +8,8 @@ export type Transfer = {
   category: TransferCategory;
   location: string;
   tags: string[];
+  price: number | null;
+  priceUnit: "vehicle";
 };
 
 export const transfers: Transfer[] = [
@@ -17,6 +19,8 @@ export const transfers: Transfer[] = [
     category: "Airport transfers",
     location: "Victoria Falls",
     tags: ["Airport transfer", "Private"],
+    price: 40,
+    priceUnit: "vehicle",
   },
   {
     slug: "victoria-falls-to-livingstone-private-transfer",
@@ -24,6 +28,8 @@ export const transfers: Transfer[] = [
     category: "Private and cross-border transfers",
     location: "Victoria Falls to Livingstone",
     tags: ["Private", "Cross-border"],
+    price: null,
+    priceUnit: "vehicle",
   },
   {
     slug: "victoria-falls-to-kazungula-border-private-transfer",
@@ -31,6 +37,8 @@ export const transfers: Transfer[] = [
     category: "Private and cross-border transfers",
     location: "Victoria Falls to Kazungula Border",
     tags: ["Private", "Cross-border"],
+    price: 150,
+    priceUnit: "vehicle",
   },
   {
     slug: "zazu-private-airport-cross-border-transfer",
@@ -38,5 +46,7 @@ export const transfers: Transfer[] = [
     category: "Private and cross-border transfers",
     location: "To be confirmed",
     tags: ["Airport transfer", "Private", "Cross-border"],
+    price: null,
+    priceUnit: "vehicle",
   },
 ];

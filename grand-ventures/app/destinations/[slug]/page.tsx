@@ -32,6 +32,7 @@ export async function generateMetadata({
     description: destination.description,
     path: `/destinations/${destination.slug}`,
     image: destination.image,
+    imageAlt: destination.imageAlt,
   });
 }
 
@@ -88,7 +89,6 @@ export default async function DestinationPage({
             src={destination.image}
             alt={destination.imageAlt}
             fill
-            priority
             sizes="(min-width: 1280px) 1216px, 100vw"
             className="object-cover"
           />

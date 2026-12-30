@@ -21,8 +21,8 @@ export const destinations: Destination[] = [
     subtitle: "Waterfalls, cruises and adventure",
     description:
       "Explore Zimbabwe's iconic waterfall and the adventures around it.",
-    image: "/images/experiences/victoria-falls-adventure-escape.webp",
-    imageAlt: "Adventure experiences around Victoria Falls",
+    image: "/images/experiences/victoria falls.jpg",
+    imageAlt: "Victoria Falls and a rainbow above the rainforest gorge",
     experienceLocations: [
       "Victoria Falls",
       "Victoria Falls Bridge",
@@ -37,8 +37,8 @@ export const destinations: Destination[] = [
     subtitle: "Zambia's gateway to the Falls",
     description:
       "Discover Livingstone and nearby island experiences on the Zambian side of Victoria Falls.",
-    image: "/images/experiences/experience-livingstone-zambia-falls-day-1.webp",
-    imageAlt: "Victoria Falls and the surrounding landscape near Livingstone",
+    image: "/images/experiences/livingstone.jpg",
+    imageAlt: "Footpath and viewpoints beside Victoria Falls near Livingstone, Zambia",
     experienceLocations: [
       "Livingstone",
       "Livingstone Island",

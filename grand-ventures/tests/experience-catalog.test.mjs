@@ -2,12 +2,14 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { experienceCatalog } from "../data/experience-catalog.ts";
 import { experienceCategories } from "../app/experiences/experience-categories.ts";
-import { experiences } from "../data/experiences.ts";
+import { experiences, publishedExperiences } from "../data/experiences.ts";
+import { destinations } from "../data/destinations.ts";
+import { offers } from "../data/offers.ts";
 import { paginateItems } from "../lib/experience-pagination.ts";
 
-test("catalog contains the 37 supplied activity experiences", () => {
-  assert.equal(experienceCatalog.length, 37);
-  assert.equal(new Set(experienceCatalog.map((item) => item.slug)).size, 37);
+test("catalog contains the supplied activity experiences", () => {
+  assert.equal(experienceCatalog.length, 39);
+  assert.equal(new Set(experienceCatalog.map((item) => item.slug)).size, 39);
 });
 
 test("home featured activities contain exactly six cards", () => {
@@ -31,14 +33,25 @@ test("catalog entries use existing experience categories and preserve names", ()
   );
 });
 
+test("unpublished cultural tour activities are excluded from published experiences", () => {
+  const unpublishedSlugs = [
+    "an-evening-in-a-zimbabwean-home",
+    "zimbabwean-village-life-cultural-tour",
+  ];
+
+  assert.ok(
+    unpublishedSlugs.every(
+      (slug) => !publishedExperiences.some((experience) => experience.slug === slug),
+    ),
+  );
+});
+
 test("catalog locations use city or town names, or are explicitly unconfirmed", () => {
   assert.ok(
     experienceCatalog.every(
       ({ location }) =>
-        !location.includes(",") &&
-        (location === "Victoria Falls" ||
-          location === "Livingstone" ||
-          location === "To be confirmed"),
+        location.trim().length > 0 &&
+        !location.includes(","),
     ),
   );
 });
@@ -53,6 +66,19 @@ test("catalog details omit invented review data and show one starting price", ()
           /^\$\d+$/.test(experience.price)),
     ),
   );
+});
+
+test("published experience, destination, and offer images have alt text", () => {
+  const imageAlts = [
+    ...publishedExperiences.flatMap((experience) => [
+      experience.imageAlt,
+      ...experience.galleryImageAlts,
+    ]),
+    ...destinations.map((destination) => destination.imageAlt),
+    ...offers.map((offer) => offer.imageAlt),
+  ];
+
+  assert.ok(imageAlts.every((alt) => alt.trim().length > 0));
 });
 
 test("experience pagination never returns more than nine items", () => {

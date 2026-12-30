@@ -54,6 +54,23 @@ export default async function ExperienceCategoryPage({
     <>
       <RouteHeader
         title={category.name}
+        backgroundImage={
+          category.slug === "adrenalin"
+            ? "/images/experiences/victoria-falls-bunjee-jumping.webp"
+            : category.slug === "safari"
+              ? "/images/experiences/experience-arusha-tanzania.webp"
+              : category.slug === "air"
+                ? "/images/experiences/experience-victoria-falls-gorge-helicopter-flight-4.webp"
+                : category.slug === "river"
+                  ? "/images/experiences/experience-zambezi-river-boat-cruise-5.webp"
+                  : category.slug === "tours"
+                    ? "/images/experiences/guided-tour.jpeg"
+                    : category.slug === "accommodation"
+                      ? "/images/experiences/accomodation-01.jpeg"
+                      : category.slug === "transfers"
+                        ? "/images/experiences/experience-victoria-falls-airport-transfer-1.webp"
+                    : undefined
+        }
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Experiences", href: "/experiences" },

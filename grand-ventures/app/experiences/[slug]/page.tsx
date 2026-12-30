@@ -39,6 +39,7 @@ export async function generateMetadata({
     description: experience.seo.metaDescription,
     path: `/experiences/${experience.slug}`,
     image: experience.image,
+    imageAlt: experience.imageAlt,
   });
 }
 

@@ -1,4 +1,5 @@
 
+import Image from "next/image";
 import Link from "next/link";
 
 const hero = {
@@ -8,9 +9,18 @@ const hero = {
 export default function Hero() {
   return (
     <section
-      className="relative flex min-h-187.5 items-center justify-center bg-cover bg-center bg-no-repeat"
-      style={{ backgroundImage: `url('${hero.backgroundImage}')` }}
+      className="relative flex min-h-187.5 items-center justify-center"
     >
+      <Image
+        src={hero.backgroundImage}
+        alt=""
+        aria-hidden="true"
+        fill
+        sizes="100vw"
+        preload
+        fetchPriority="high"
+        className="object-cover"
+      />
       {/* Dark overlay for text readability */}
       <div
         aria-hidden="true"

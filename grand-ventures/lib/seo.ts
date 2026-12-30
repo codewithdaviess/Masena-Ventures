@@ -3,12 +3,15 @@ import { SITE_URL } from "@/lib/site";
 
 export const SITE_NAME = "Masena Grand Ventures";
 export const DEFAULT_OG_IMAGE = "/images/home/home-bg.webp";
+export const DEFAULT_OG_IMAGE_ALT =
+  "A herd of African buffalo grazing on an open savanna";
 
 type PageMetadata = {
   title: string;
   description: string;
   path: string;
   image?: string;
+  imageAlt?: string;
   noIndex?: boolean;
 };
 
@@ -21,6 +24,7 @@ export function createPageMetadata({
   description,
   path,
   image = DEFAULT_OG_IMAGE,
+  imageAlt = DEFAULT_OG_IMAGE_ALT,
   noIndex = false,
 }: PageMetadata): Metadata {
   return {
@@ -34,13 +38,13 @@ export function createPageMetadata({
       siteName: SITE_NAME,
       title,
       description,
-      images: [{ url: image }],
+      images: [{ url: image, alt: imageAlt }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [image],
+      images: [{ url: image, alt: imageAlt }],
     },
   };
 }

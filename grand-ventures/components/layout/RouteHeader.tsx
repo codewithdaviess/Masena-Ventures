@@ -1,12 +1,10 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import Breadcrumbs, { type BreadcrumbItem } from "./Breadcrumbs";
-
-const routeHeader = {
-  backgroundImage: "/images/home/home-bg.webp",
-};
 
 type RouteHeaderProps = {
   title: string;
+  backgroundImage?: string;
   subtitle?: string;
   description?: string;
   breadcrumbs?: BreadcrumbItem[];
@@ -15,6 +13,7 @@ type RouteHeaderProps = {
 
 export default function RouteHeader({
   title,
+  backgroundImage = "/images/home/home-bg.webp",
   subtitle,
   description,
   breadcrumbs,
@@ -28,9 +27,18 @@ export default function RouteHeader({
   return (
     <>
       <section
-        className="relative flex min-h-140 items-center justify-center bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url('${routeHeader.backgroundImage}')` }}
+        className="relative flex min-h-140 items-center justify-center"
       >
+        <Image
+          src={backgroundImage}
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes="100vw"
+          preload
+          fetchPriority="high"
+          className="object-cover"
+        />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-black/40"

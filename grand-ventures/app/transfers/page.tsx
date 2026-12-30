@@ -27,7 +27,7 @@ export default function TransfersPage() {
         reviewCount: 0,
         location: transfer.location,
         duration: "To be confirmed",
-        price: "To be confirmed",
+        price: transfer.price === null ? "To be confirmed" : `$${transfer.price} per vehicle`,
         image: "/images/placeholders/experience-placeholder.svg",
         imageAlt: "Transfer details coming soon",
         description:

@@ -13,15 +13,17 @@ type ExperienceGalleryProps = {
 
 export default function ExperienceGallery({
   title,
-  imageAlt = "",
+  imageAlt,
   imageAlts,
   images = ["/images/experiences/experience-image-placeholder.svg"],
 }: ExperienceGalleryProps) {
   const galleryImages =
     images.length > 0
-      ? images.slice(0, 5)
+      ? images
       : ["/images/experiences/experience-image-placeholder.svg"];
-  const getImageAlt = (index: number) => imageAlts?.[index] ?? imageAlt;
+  const featureImages = galleryImages.slice(0, 5);
+  const getImageAlt = (index: number) =>
+    imageAlts?.[index] || imageAlt || `${title} photo`;
   const [activeImage, setActiveImage] = useState(0);
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -58,14 +60,14 @@ export default function ExperienceGallery({
 
             if (Math.abs(swipeDistance) > 40) {
               setActiveImage((currentImage) =>
-                (currentImage + (swipeDistance < 0 ? 1 : -1) + galleryImages.length) %
-                galleryImages.length,
+                (currentImage + (swipeDistance < 0 ? 1 : -1) + featureImages.length) %
+                featureImages.length,
               );
             }
           }}
         >
           <Image
-            src={galleryImages[activeImage]}
+            src={featureImages[activeImage]}
             alt={getImageAlt(activeImage)}
             fill
             sizes="100vw"
@@ -88,7 +90,7 @@ export default function ExperienceGallery({
               style={{ transform: `translateX(${activeImage * 100}%)` }}
             />
             <div className="absolute inset-0 flex">
-              {galleryImages.map((_, index) => (
+              {featureImages.map((_, index) => (
                 <button
                   key={index}
                   type="button"
@@ -103,12 +105,12 @@ export default function ExperienceGallery({
         </div>
       </div>
       <div className="hidden h-[420px] grid-cols-3 grid-rows-2 gap-3 md:grid">
-        {galleryImages.map((image, index) => (
+        {featureImages.map((image, index) => (
           <div
             key={`${image}-${index}`}
             className={`relative min-h-0 overflow-hidden rounded-xs ${
               index === 0
-                ? galleryImages.length === 1
+                ? featureImages.length === 1
                   ? "col-span-3"
                   : "row-span-2"
                 : ""

@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import JsonLd from "@/components/seo/JsonLd";
-import { SITE_NAME } from "@/lib/seo";
+import {
+  DEFAULT_OG_IMAGE,
+  DEFAULT_OG_IMAGE_ALT,
+  SITE_NAME,
+} from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -33,12 +37,14 @@ export const metadata: Metadata = {
     title: "Masena Grand Ventures",
     description:
       "Explore Victoria Falls and the surrounding region with Masena Grand Ventures. Browse cultural experiences, Zambezi activities, safaris and transfer options.",
+    images: [{ url: DEFAULT_OG_IMAGE, alt: DEFAULT_OG_IMAGE_ALT }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Masena Grand Ventures",
     description:
       "Explore Victoria Falls experiences, safaris and transfers with Masena Grand Ventures.",
+    images: [{ url: DEFAULT_OG_IMAGE, alt: DEFAULT_OG_IMAGE_ALT }],
   },
 };
 

@@ -1,4 +1,3 @@
-
 import type { ExperienceCategorySlug } from "@/app/experiences/experience-categories";
 
 export type ExperienceCatalogItem = {
@@ -7,7 +6,7 @@ export type ExperienceCatalogItem = {
   category: ExperienceCategorySlug;
 
   location: string;
-  country: "Zimbabwe" | "Zambia";
+  country: "Zimbabwe" | "Zambia" | "Botswana";
   tags: string[];
 
   pricing: {
@@ -54,14 +53,15 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     tags: ["Cultural", "Dining"],
     pricing: {
       currency: "USD",
-      priceFrom: 58,
+      priceFrom: 50,
       priceType: "per_person",
       additionalFees: [],
       priceStatus: "indicative",
       priceNote: "Confirm current dinner rate and transfer arrangements.",
     },
     duration: "Approximately 3 hours",
-    summary: "Enjoy traditional Zimbabwean cuisine, cultural entertainment and an energetic African drum show at The Boma in Victoria Falls.",
+    summary:
+      "Enjoy traditional Zimbabwean cuisine, cultural entertainment and an energetic African drum show at The Boma in Victoria Falls.",
     highlights: [
       "Traditional Zimbabwean dining",
       "Interactive African drumming",
@@ -74,14 +74,20 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     featured: true,
     seo: {
       metaTitle: "Boma Dinner & Drum Show | Victoria Falls",
-      metaDescription: "Experience traditional Zimbabwean dining, African drumming and cultural entertainment at The Boma in Victoria Falls.",
-      keywords: ["Boma Dinner Victoria Falls", "Victoria Falls Drum Show", "Zimbabwe Cultural Dinner"],
+      metaDescription:
+        "Experience traditional Zimbabwean dining, African drumming and cultural entertainment at The Boma in Victoria Falls.",
+      keywords: [
+        "Boma Dinner Victoria Falls",
+        "Victoria Falls Drum Show",
+        "Zimbabwe Cultural Dinner",
+      ],
     },
   },
   {
     slug: "an-evening-in-a-zimbabwean-home",
     title: "An Evening in a Zimbabwean Home",
     category: "tours",
+    published: false,
     location: "Victoria Falls",
     country: "Zimbabwe",
     tags: ["Cultural", "Local"],
@@ -91,10 +97,12 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
       priceType: "per_person",
       additionalFees: [],
       priceStatus: "needs_confirmation",
-      priceNote: "Obtain a confirmed host and supplier quotation before publishing a price.",
+      priceNote:
+        "Obtain a confirmed host and supplier quotation before publishing a price.",
     },
     duration: "Approximately 2–4 hours",
-    summary: "Discover everyday Zimbabwean hospitality through a personal cultural visit with a local family.",
+    summary:
+      "Discover everyday Zimbabwean hospitality through a personal cultural visit with a local family.",
     highlights: [
       "Meet a local Zimbabwean family",
       "Experience everyday home life",
@@ -106,14 +114,20 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     availability: "By prior arrangement.",
     seo: {
       metaTitle: "Evening in a Zimbabwean Home | Victoria Falls",
-      metaDescription: "Discover authentic Zimbabwean hospitality and local traditions during a cultural home visit near Victoria Falls.",
-      keywords: ["Zimbabwean Home Visit", "Zimbabwe Cultural Experience", "Victoria Falls Local Culture"],
+      metaDescription:
+        "Discover authentic Zimbabwean hospitality and local traditions during a cultural home visit near Victoria Falls.",
+      keywords: [
+        "Zimbabwean Home Visit",
+        "Zimbabwe Cultural Experience",
+        "Victoria Falls Local Culture",
+      ],
     },
   },
   {
     slug: "zimbabwean-village-life-cultural-tour",
     title: "Zimbabwean Village Life Cultural Tour",
     category: "tours",
+    published: false,
     location: "Victoria Falls",
     country: "Zimbabwe",
     tags: ["Cultural", "Guided"],
@@ -126,7 +140,8 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
       priceNote: "Confirm village access, community fees and inclusions.",
     },
     duration: "Approximately 2–3 hours",
-    summary: "Explore Zimbabwean village life with a guided introduction to local traditions, community life and cultural heritage.",
+    summary:
+      "Explore Zimbabwean village life with a guided introduction to local traditions, community life and cultural heritage.",
     highlights: [
       "Discover local traditions",
       "Learn about rural community life",
@@ -134,12 +149,20 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     ],
     included: ["Guided cultural experience", "Community visit"],
     excluded: ["Hotel transfers unless confirmed", "Personal purchases"],
-    requirements: ["Respect local customs", "Photography subject to permission"],
+    requirements: [
+      "Respect local customs",
+      "Photography subject to permission",
+    ],
     availability: "Subject to community and guide availability.",
     seo: {
       metaTitle: "Zimbabwe Village Life Cultural Tour | Victoria Falls",
-      metaDescription: "Explore Zimbabwean village life, local traditions and community culture on a guided cultural tour near Victoria Falls.",
-      keywords: ["Zimbabwe Village Tour", "Victoria Falls Cultural Tour", "Zimbabwe Traditional Village"],
+      metaDescription:
+        "Explore Zimbabwean village life, local traditions and community culture on a guided cultural tour near Victoria Falls.",
+      keywords: [
+        "Zimbabwe Village Tour",
+        "Victoria Falls Cultural Tour",
+        "Zimbabwe Traditional Village",
+      ],
     },
   },
   {
@@ -151,7 +174,7 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     tags: ["River", "Cruise", "Dining"],
     pricing: {
       currency: "USD",
-      priceFrom: 110,
+      priceFrom: 52,
       priceType: "per_person",
       additionalFees: [
         { name: "River / Park Fee", amount: 12, included: false },
@@ -160,21 +183,36 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
       priceNote: "Confirm cruise vessel, dinner menu and applicable fees.",
     },
     duration: "Approximately 2–3 hours",
-    summary: "Enjoy a memorable evening on the Zambezi River with scenic sunset views, dining and wildlife sightings.",
+    summary:
+      "Enjoy a memorable evening on the Zambezi River with scenic sunset views, dining and wildlife sightings.",
     highlights: [
       "Sunset views over the Zambezi",
       "Dinner on board",
       "Wildlife sightings along the river",
     ],
-    included: ["Dinner", "Cruise experience", "Drinks as specified by operator"],
-    excluded: ["Applicable river fees if not included", "Transfers unless confirmed", "Personal expenses"],
+    included: [
+      "Dinner",
+      "Cruise experience",
+      "Drinks as specified by operator",
+    ],
+    excluded: [
+      "Applicable river fees if not included",
+      "Transfers unless confirmed",
+      "Personal expenses",
+    ],
     requirements: ["Advance booking recommended"],
-    availability: "Generally offered in the afternoon and evening; confirm departure times.",
+    availability:
+      "Generally offered in the afternoon and evening; confirm departure times.",
     featured: true,
     seo: {
       metaTitle: "Zambezi Sunset Dinner Cruise | Victoria Falls",
-      metaDescription: "Enjoy a Zambezi River sunset dinner cruise in Victoria Falls with scenic views, dining and unforgettable river wildlife.",
-      keywords: ["Zambezi Sunset Dinner Cruise", "Victoria Falls Dinner Cruise", "Zambezi River Cruise"],
+      metaDescription:
+        "Enjoy a Zambezi River sunset dinner cruise in Victoria Falls with scenic views, dining and unforgettable river wildlife.",
+      keywords: [
+        "Zambezi Sunset Dinner Cruise",
+        "Victoria Falls Dinner Cruise",
+        "Zambezi River Cruise",
+      ],
     },
   },
   {
@@ -194,7 +232,8 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
       priceStatus: "indicative",
     },
     duration: "Approximately 2 hours",
-    summary: "Cruise along the Zambezi River and enjoy beautiful landscapes, birdlife and opportunities to spot wildlife.",
+    summary:
+      "Cruise along the Zambezi River and enjoy beautiful landscapes, birdlife and opportunities to spot wildlife.",
     highlights: [
       "Scenic Zambezi River views",
       "Birdwatching",
@@ -207,42 +246,18 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     featured: true,
     seo: {
       metaTitle: "Zambezi River Boat Cruise | Victoria Falls",
-      metaDescription: "Discover the Zambezi River on a scenic boat cruise from Victoria Falls with beautiful landscapes and wildlife sightings.",
-      keywords: ["Zambezi River Cruise", "Victoria Falls Boat Cruise", "Zambezi Scenic Cruise"],
+      metaDescription:
+        "Discover the Zambezi River on a scenic boat cruise from Victoria Falls with beautiful landscapes and wildlife sightings.",
+      keywords: [
+        "Zambezi River Cruise",
+        "Victoria Falls Boat Cruise",
+        "Zambezi Scenic Cruise",
+      ],
     },
   },
   {
     slug: "zambezi-river-lunch-cruise",
     title: "Zambezi River Lunch Cruise",
-    category: "river",
-    location: "Victoria Falls",
-    country: "Zimbabwe",
-    tags: ["River", "Dining", "Cruise"],
-    pricing: {
-      currency: "USD",
-      priceFrom: 88,
-      priceType: "per_person",
-      additionalFees: [
-        { name: "River / Park Fee", amount: 12, included: false },
-      ],
-      priceStatus: "indicative",
-    },
-    duration: "Approximately 2–3 hours",
-    summary: "Combine a relaxing daytime Zambezi River cruise with a freshly prepared lunch and scenic river views.",
-    highlights: ["Lunch on board", "Zambezi River scenery", "Wildlife and birdwatching"],
-    included: ["Cruise", "Lunch", "Operator-specified refreshments"],
-    excluded: ["Additional fees if applicable", "Transfers unless confirmed"],
-    requirements: ["Advance booking recommended"],
-    availability: "Daytime departures subject to availability.",
-    seo: {
-      metaTitle: "Zambezi River Lunch Cruise | Victoria Falls",
-      metaDescription: "Enjoy a relaxing Zambezi River lunch cruise in Victoria Falls with scenic views, dining and wildlife opportunities.",
-      keywords: ["Zambezi Lunch Cruise", "Victoria Falls Lunch Cruise", "Zambezi River Dining"],
-    },
-  },
-  {
-    slug: "zambezi-river-dinner-cruise",
-    title: "Zambezi River Dinner Cruise",
     category: "river",
     location: "Victoria Falls",
     country: "Zimbabwe",
@@ -257,16 +272,65 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
       priceStatus: "indicative",
     },
     duration: "Approximately 2–3 hours",
-    summary: "Experience an elegant evening dining experience while cruising the Zambezi River near Victoria Falls.",
-    highlights: ["Evening river cruise", "Dinner on board", "Sunset and river scenery"],
+    summary:
+      "Combine a relaxing daytime Zambezi River cruise with a freshly prepared lunch and scenic river views.",
+    highlights: [
+      "Lunch on board",
+      "Zambezi River scenery",
+      "Wildlife and birdwatching",
+    ],
+    included: ["Cruise", "Lunch", "Operator-specified refreshments"],
+    excluded: ["Additional fees if applicable", "Transfers unless confirmed"],
+    requirements: ["Advance booking recommended"],
+    availability: "Daytime departures subject to availability.",
+    seo: {
+      metaTitle: "Zambezi River Lunch Cruise | Victoria Falls",
+      metaDescription:
+        "Enjoy a relaxing Zambezi River lunch cruise in Victoria Falls with scenic views, dining and wildlife opportunities.",
+      keywords: [
+        "Zambezi Lunch Cruise",
+        "Victoria Falls Lunch Cruise",
+        "Zambezi River Dining",
+      ],
+    },
+  },
+  {
+    slug: "zambezi-river-dinner-cruise",
+    title: "Zambezi River Dinner Cruise",
+    category: "river",
+    location: "Victoria Falls",
+    country: "Zimbabwe",
+    tags: ["River", "Dining", "Cruise"],
+    pricing: {
+      currency: "USD",
+      priceFrom: 116,
+      priceType: "per_person",
+      additionalFees: [
+        { name: "River / Park Fee", amount: 12, included: false },
+      ],
+      priceStatus: "indicative",
+    },
+    duration: "Approximately 2–3 hours",
+    summary:
+      "Experience an elegant evening dining experience while cruising the Zambezi River near Victoria Falls.",
+    highlights: [
+      "Evening river cruise",
+      "Dinner on board",
+      "Sunset and river scenery",
+    ],
     included: ["Cruise", "Dinner", "Drinks as specified by operator"],
     excluded: ["Applicable fees if not included", "Transfers unless confirmed"],
     requirements: ["Advance reservation recommended"],
     availability: "Evening departures subject to availability.",
     seo: {
       metaTitle: "Zambezi River Dinner Cruise | Victoria Falls",
-      metaDescription: "Book a Zambezi River dinner cruise in Victoria Falls for an evening of dining, scenic views and river wildlife.",
-      keywords: ["Zambezi Dinner Cruise", "Victoria Falls Dinner Cruise", "Zambezi Evening Cruise"],
+      metaDescription:
+        "Book a Zambezi River dinner cruise in Victoria Falls for an evening of dining, scenic views and river wildlife.",
+      keywords: [
+        "Zambezi Dinner Cruise",
+        "Victoria Falls Dinner Cruise",
+        "Zambezi Evening Cruise",
+      ],
     },
   },
   {
@@ -278,23 +342,37 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     tags: ["Island", "Dining", "Falls"],
     pricing: {
       currency: "USD",
-      priceFrom: 149,
+      priceFrom: 130,
       priceType: "per_person",
       additionalFees: [],
       priceStatus: "indicative",
-      priceNote: "Seasonal reference rate. Confirm the applicable season and inclusions.",
+      priceNote:
+        "Seasonal reference rate. Confirm the applicable season and inclusions.",
     },
     duration: "Approximately 2–3 hours",
-    summary: "Visit Livingstone Island on the Zambian side of Victoria Falls and enjoy breakfast in an extraordinary natural setting.",
-    highlights: ["Visit Livingstone Island", "Views of Victoria Falls", "Breakfast overlooking the river"],
+    summary:
+      "Visit Livingstone Island on the Zambian side of Victoria Falls and enjoy breakfast in an extraordinary natural setting.",
+    highlights: [
+      "Visit Livingstone Island",
+      "Views of Victoria Falls",
+      "Breakfast overlooking the river",
+    ],
     included: ["Island visit", "Breakfast", "Guided experience"],
     excluded: ["Transfers unless specified", "Personal expenses"],
-    requirements: ["Subject to water levels", "Follow guide safety instructions"],
+    requirements: [
+      "Subject to water levels",
+      "Follow guide safety instructions",
+    ],
     availability: "Seasonal; dependent on Zambezi River water levels.",
     seo: {
       metaTitle: "Livingstone Island Breakfast | Victoria Falls Zambia",
-      metaDescription: "Enjoy breakfast on Livingstone Island with remarkable views of Victoria Falls on the Zambian side of the Zambezi River.",
-      keywords: ["Livingstone Island Breakfast", "Victoria Falls Zambia", "Livingstone Island Tour"],
+      metaDescription:
+        "Enjoy breakfast on Livingstone Island with remarkable views of Victoria Falls on the Zambian side of the Zambezi River.",
+      keywords: [
+        "Livingstone Island Breakfast",
+        "Victoria Falls Zambia",
+        "Livingstone Island Tour",
+      ],
     },
   },
   {
@@ -306,23 +384,33 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     tags: ["Island", "Dining", "Falls"],
     pricing: {
       currency: "USD",
-      priceFrom: 199,
+      priceFrom: 240,
       priceType: "per_person",
       additionalFees: [],
       priceStatus: "indicative",
       priceNote: "Seasonal reference rate. Confirm current operator rates.",
     },
     duration: "Approximately 2–3 hours",
-    summary: "Enjoy a special lunch experience on Livingstone Island surrounded by the spectacular scenery of Victoria Falls.",
-    highlights: ["Exclusive island setting", "Lunch overlooking the falls", "Guided island visit"],
+    summary:
+      "Enjoy a special lunch experience on Livingstone Island surrounded by the spectacular scenery of Victoria Falls.",
+    highlights: [
+      "Exclusive island setting",
+      "Lunch overlooking the falls",
+      "Guided island visit",
+    ],
     included: ["Island visit", "Lunch", "Guided experience"],
     excluded: ["Transfers unless specified", "Personal expenses"],
     requirements: ["Subject to water levels and safety conditions"],
     availability: "Seasonal; confirm operating dates.",
     seo: {
       metaTitle: "Livingstone Island Lunch Experience | Zambia",
-      metaDescription: "Experience a memorable lunch on Livingstone Island with spectacular views of Victoria Falls in Zambia.",
-      keywords: ["Livingstone Island Lunch", "Livingstone Island Zambia", "Victoria Falls Island Experience"],
+      metaDescription:
+        "Experience a memorable lunch on Livingstone Island with spectacular views of Victoria Falls in Zambia.",
+      keywords: [
+        "Livingstone Island Lunch",
+        "Livingstone Island Zambia",
+        "Victoria Falls Island Experience",
+      ],
     },
   },
   {
@@ -334,23 +422,33 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     tags: ["Island", "Dining", "Luxury"],
     pricing: {
       currency: "USD",
-      priceFrom: 189,
+      priceFrom: 220,
       priceType: "per_person",
       additionalFees: [],
       priceStatus: "indicative",
       priceNote: "Seasonal reference rate. Verify current operator pricing.",
     },
     duration: "Approximately 2–3 hours",
-    summary: "Enjoy an elegant high tea experience on Livingstone Island with remarkable views of Victoria Falls.",
-    highlights: ["High tea on Livingstone Island", "Scenic waterfall views", "Guided island experience"],
+    summary:
+      "Enjoy an elegant high tea experience on Livingstone Island with remarkable views of Victoria Falls.",
+    highlights: [
+      "High tea on Livingstone Island",
+      "Scenic waterfall views",
+      "Guided island experience",
+    ],
     included: ["Island visit", "High tea", "Guided experience"],
     excluded: ["Transfers unless specified", "Personal expenses"],
     requirements: ["Subject to water levels"],
     availability: "Seasonal; advance reservation recommended.",
     seo: {
       metaTitle: "Livingstone Island High Tea | Victoria Falls",
-      metaDescription: "Enjoy a special Livingstone Island high tea experience with extraordinary views of Victoria Falls, Zambia.",
-      keywords: ["Livingstone Island High Tea", "Victoria Falls High Tea", "Zambia Island Experience"],
+      metaDescription:
+        "Enjoy a special Livingstone Island high tea experience with extraordinary views of Victoria Falls, Zambia.",
+      keywords: [
+        "Livingstone Island High Tea",
+        "Victoria Falls High Tea",
+        "Zambia Island Experience",
+      ],
     },
   },
   {
@@ -362,7 +460,7 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     tags: ["River", "Adventure"],
     pricing: {
       currency: "USD",
-      priceFrom: 123,
+      priceFrom: 141,
       priceType: "per_person",
       additionalFees: [
         { name: "River / Park Fee", amount: 12, included: false },
@@ -370,16 +468,29 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
       priceStatus: "indicative",
     },
     duration: "Approximately 2–3 hours",
-    summary: "Experience the excitement of jet boating through the dramatic rapids and scenery of the Zambezi River.",
-    highlights: ["High-speed river adventure", "Zambezi rapids", "Spectacular gorge scenery"],
+    summary:
+      "Experience the excitement of jet boating through the dramatic rapids and scenery of the Zambezi River.",
+    highlights: [
+      "High-speed river adventure",
+      "Zambezi rapids",
+      "Spectacular gorge scenery",
+    ],
     included: ["Jet boat activity", "Safety briefing", "Safety equipment"],
     excluded: ["Applicable fees if not included", "Transfers unless confirmed"],
-    requirements: ["Operator age and health restrictions apply", "Follow all safety instructions"],
+    requirements: [
+      "Operator age and health restrictions apply",
+      "Follow all safety instructions",
+    ],
     availability: "Subject to river levels and operating conditions.",
     seo: {
       metaTitle: "Zambezi River Jet Boat | Victoria Falls",
-      metaDescription: "Experience an exhilarating Zambezi River jet boat adventure near Victoria Falls and explore the dramatic river gorge.",
-      keywords: ["Zambezi Jet Boat", "Victoria Falls Jet Boating", "Zambezi River Adventure"],
+      metaDescription:
+        "Experience an exhilarating Zambezi River jet boat adventure near Victoria Falls and explore the dramatic river gorge.",
+      keywords: [
+        "Zambezi Jet Boat",
+        "Victoria Falls Jet Boating",
+        "Zambezi River Adventure",
+      ],
     },
   },
   {
@@ -395,19 +506,40 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
       priceType: "per_person",
       additionalFees: [],
       priceStatus: "indicative",
-      priceNote: "Price depends on departure and meal package. Confirm seasonal availability.",
+      priceNote:
+        "Price depends on departure and meal package. Confirm seasonal availability.",
     },
     duration: "Approximately 2–3 hours",
-    summary: "Experience the remarkable natural setting of Devil's Pool and Livingstone Island at the edge of Victoria Falls.",
-    highlights: ["Visit Livingstone Island", "Experience Devil's Pool when permitted", "Views of Victoria Falls"],
-    included: ["Boat transfer to island", "Guided experience", "Meal according to selected departure"],
+    summary:
+      "Experience the remarkable natural setting of Devil's Pool and Livingstone Island at the edge of Victoria Falls.",
+    highlights: [
+      "Visit Livingstone Island",
+      "Experience Devil's Pool when permitted",
+      "Views of Victoria Falls",
+    ],
+    included: [
+      "Boat transfer to island",
+      "Guided experience",
+      "Meal according to selected departure",
+    ],
     excluded: ["Transfers unless confirmed", "Personal expenses"],
-    requirements: ["Seasonal activity", "Strict swimming and safety restrictions", "Minimum age restrictions apply"],
-    availability: "Only during suitable low-water conditions and when authorised by operators.",
+    requirements: [
+      "Seasonal activity",
+      "Strict swimming and safety restrictions",
+      "Minimum age restrictions apply",
+    ],
+    availability:
+      "Only during suitable low-water conditions and when authorised by operators.",
     seo: {
       metaTitle: "Devil's Pool & Livingstone Island | Zambia",
-      metaDescription: "Discover Devil's Pool and Livingstone Island with a guided experience at the edge of Victoria Falls in Zambia.",
-      keywords: ["Devils Pool", "Livingstone Island", "Devils Pool Zambia", "Victoria Falls Swimming"],
+      metaDescription:
+        "Discover Devil's Pool and Livingstone Island with a guided experience at the edge of Victoria Falls in Zambia.",
+      keywords: [
+        "Devils Pool",
+        "Livingstone Island",
+        "Devils Pool Zambia",
+        "Victoria Falls Swimming",
+      ],
     },
   },
   {
@@ -419,26 +551,42 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     tags: ["Scenic", "Air", "Helicopter"],
     pricing: {
       currency: "USD",
-      priceFrom: 173,
+      priceFrom: 189,
       priceType: "per_person",
       additionalFees: [
-        { name: "Helicopter / Park Fee", amount: 29, included: false },
+        { name: "Helicopter / Park Fee", amount: 25, included: false },
       ],
       priceStatus: "indicative",
       priceNote: "Confirm flight duration, departure side and applicable fees.",
     },
     duration: "Approximately 13–15 minutes",
-    summary: "Take to the skies on a scenic helicopter flight over Victoria Falls and enjoy breathtaking aerial views of the waterfall and Zambezi River.",
-    highlights: ["Aerial views of Victoria Falls", "Zambezi River scenery", "Scenic helicopter flight"],
+    summary:
+      "Take to the skies on a scenic helicopter flight over Victoria Falls and enjoy breathtaking aerial views of the waterfall and Zambezi River.",
+    highlights: [
+      "Aerial views of Victoria Falls",
+      "Zambezi River scenery",
+      "Scenic helicopter flight",
+    ],
     included: ["Helicopter flight", "Safety briefing"],
-    excluded: ["Applicable aviation or park fees if not included", "Transfers unless confirmed"],
-    requirements: ["Passenger weight restrictions may apply", "Weight declaration required"],
+    excluded: [
+      "Applicable aviation or park fees if not included",
+      "Transfers unless confirmed",
+    ],
+    requirements: [
+      "Passenger weight restrictions may apply",
+      "Weight declaration required",
+    ],
     availability: "Daily weather permitting.",
     featured: true,
     seo: {
       metaTitle: "Flight of Angels | Victoria Falls Helicopter Flight",
-      metaDescription: "Experience the famous Flight of Angels helicopter tour over Victoria Falls for unforgettable aerial views of the waterfall.",
-      keywords: ["Flight of Angels", "Victoria Falls Helicopter Flight", "Victoria Falls Scenic Flight"],
+      metaDescription:
+        "Experience the famous Flight of Angels helicopter tour over Victoria Falls for unforgettable aerial views of the waterfall.",
+      keywords: [
+        "Flight of Angels",
+        "Victoria Falls Helicopter Flight",
+        "Victoria Falls Scenic Flight",
+      ],
     },
   },
   {
@@ -450,7 +598,7 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     tags: ["Scenic", "Air", "Helicopter"],
     pricing: {
       currency: "USD",
-      priceFrom: 271,
+      priceFrom: 343,
       priceType: "per_person",
       additionalFees: [
         { name: "Helicopter / Park Fee", amount: 35, included: false },
@@ -459,16 +607,26 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
       priceNote: "Confirm the specific extended route with the operator.",
     },
     duration: "Approximately 25 minutes",
-    summary: "Discover Victoria Falls from above on an extended scenic helicopter journey featuring the waterfall and surrounding Zambezi gorge.",
-    highlights: ["Extended helicopter route", "Victoria Falls aerial views", "Zambezi gorge scenery"],
+    summary:
+      "Discover Victoria Falls from above on an extended scenic helicopter journey featuring the waterfall and surrounding Zambezi gorge.",
+    highlights: [
+      "Extended helicopter route",
+      "Victoria Falls aerial views",
+      "Zambezi gorge scenery",
+    ],
     included: ["Helicopter flight", "Safety briefing"],
     excluded: ["Applicable fees if not included", "Transfers unless confirmed"],
     requirements: ["Weight restrictions apply", "Weather dependent"],
     availability: "Daily weather permitting.",
     seo: {
       metaTitle: "Gorge Helicopter Flight | Victoria Falls",
-      metaDescription: "Explore Victoria Falls and the spectacular Zambezi gorge on an extended scenic helicopter flight.",
-      keywords: ["Victoria Falls Gorge Helicopter", "25 Minute Helicopter Flight", "Zambezi Gorge Flight"],
+      metaDescription:
+        "Explore Victoria Falls and the spectacular Zambezi gorge on an extended scenic helicopter flight.",
+      keywords: [
+        "Victoria Falls Gorge Helicopter",
+        "25 Minute Helicopter Flight",
+        "Zambezi Gorge Flight",
+      ],
     },
   },
   {
@@ -480,24 +638,34 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     tags: ["Scenic", "Air", "Helicopter"],
     pricing: {
       currency: "USD",
-      priceFrom: 173,
+      priceFrom: 189,
       priceType: "per_person",
       additionalFees: [
-        { name: "Helicopter / Park Fee", amount: 29, included: false },
+        { name: "Helicopter / Park Fee", amount: 25, included: false },
       ],
       priceStatus: "indicative",
     },
     duration: "13 minutes",
-    summary: "Enjoy a classic 13-minute helicopter flight above Victoria Falls with impressive views of the waterfall and surrounding landscape.",
-    highlights: ["13-minute flight", "Aerial waterfall views", "Zambezi River scenery"],
+    summary:
+      "Enjoy a classic 13-minute helicopter flight above Victoria Falls with impressive views of the waterfall and surrounding landscape.",
+    highlights: [
+      "13-minute flight",
+      "Aerial waterfall views",
+      "Zambezi River scenery",
+    ],
     included: ["Helicopter flight", "Safety briefing"],
     excluded: ["Applicable fees if not included", "Transfers unless confirmed"],
     requirements: ["Weight restrictions apply", "Weather dependent"],
     availability: "Daily weather permitting.",
     seo: {
       metaTitle: "13-Minute Helicopter Flight | Victoria Falls",
-      metaDescription: "Book a 13-minute helicopter flight over Victoria Falls and enjoy spectacular aerial views of the world's famous waterfall.",
-      keywords: ["13 Minute Helicopter Flight", "Victoria Falls Helicopter Tour", "Victoria Falls Flight"],
+      metaDescription:
+        "Book a 13-minute helicopter flight over Victoria Falls and enjoy spectacular aerial views of the world's famous waterfall.",
+      keywords: [
+        "13 Minute Helicopter Flight",
+        "Victoria Falls Helicopter Tour",
+        "Victoria Falls Flight",
+      ],
     },
   },
   {
@@ -509,7 +677,7 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     tags: ["Scenic", "Air", "Helicopter"],
     pricing: {
       currency: "USD",
-      priceFrom: 328,
+      priceFrom: 343,
       priceType: "per_person",
       additionalFees: [
         { name: "Helicopter / Park Fee", amount: 35, included: false },
@@ -517,16 +685,26 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
       priceStatus: "indicative",
     },
     duration: "25 minutes",
-    summary: "Explore Victoria Falls and its surrounding wilderness from the air on an extended 25-minute helicopter flight.",
-    highlights: ["Extended aerial flight", "Victoria Falls views", "Zambezi River and gorge scenery"],
+    summary:
+      "Explore Victoria Falls and its surrounding wilderness from the air on an extended 25-minute helicopter flight.",
+    highlights: [
+      "Extended aerial flight",
+      "Victoria Falls views",
+      "Zambezi River and gorge scenery",
+    ],
     included: ["Helicopter flight", "Safety briefing"],
     excluded: ["Applicable fees if not included", "Transfers unless confirmed"],
     requirements: ["Weight restrictions apply", "Weather dependent"],
     availability: "Daily weather permitting.",
     seo: {
       metaTitle: "25-Minute Helicopter Flight | Victoria Falls",
-      metaDescription: "Experience an extended 25-minute helicopter flight over Victoria Falls and the magnificent Zambezi landscape.",
-      keywords: ["25 Minute Helicopter Flight", "Victoria Falls Extended Flight", "Victoria Falls Aerial Tour"],
+      metaDescription:
+        "Experience an extended 25-minute helicopter flight over Victoria Falls and the magnificent Zambezi landscape.",
+      keywords: [
+        "25 Minute Helicopter Flight",
+        "Victoria Falls Extended Flight",
+        "Victoria Falls Aerial Tour",
+      ],
     },
   },
   {
@@ -538,25 +716,39 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     tags: ["Scenic", "Air", "Microlight"],
     pricing: {
       currency: "USD",
-      priceFrom: 196,
+      priceFrom: 215,
       priceType: "per_person",
       additionalFees: [
         { name: "Aviation / Park Fee", amount: 6, included: false },
       ],
       priceStatus: "indicative",
-      priceNote: "Confirm aircraft, flight route and fees with the Zambian operator.",
+      priceNote:
+        "Confirm aircraft, flight route and fees with the Zambian operator.",
     },
     duration: "15 minutes",
-    summary: "Experience the thrill of flying above the Zambezi landscape on a microlight flight departing from Livingstone.",
-    highlights: ["Open-air flying experience", "Aerial views of the Zambezi", "Unique perspective of Victoria Falls"],
+    summary:
+      "Experience the thrill of flying above the Zambezi landscape on a microlight flight departing from Livingstone.",
+    highlights: [
+      "Open-air flying experience",
+      "Aerial views of the Zambezi",
+      "Unique perspective of Victoria Falls",
+    ],
     included: ["Microlight flight", "Safety briefing"],
     excluded: ["Applicable fees if not included", "Transfers unless confirmed"],
-    requirements: ["Operator weight and age restrictions apply", "Weather dependent"],
+    requirements: [
+      "Operator weight and age restrictions apply",
+      "Weather dependent",
+    ],
     availability: "Subject to weather and aircraft availability.",
     seo: {
       metaTitle: "15-Minute Microlight Flight | Livingstone Zambia",
-      metaDescription: "Discover the Zambezi landscape from above on a thrilling 15-minute microlight flight in Livingstone, Zambia.",
-      keywords: ["Livingstone Microlight Flight", "Zambia Microlight", "Victoria Falls Microlight"],
+      metaDescription:
+        "Discover the Zambezi landscape from above on a thrilling 15-minute microlight flight in Livingstone, Zambia.",
+      keywords: [
+        "Livingstone Microlight Flight",
+        "Zambia Microlight",
+        "Victoria Falls Microlight",
+      ],
     },
   },
   {
@@ -568,26 +760,40 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     tags: ["Adventure", "River", "Rafting"],
     pricing: {
       currency: "USD",
-      priceFrom: 120,
+      priceFrom: 174,
       priceType: "per_person",
       additionalFees: [
         { name: "River / Park Fee", amount: 12, included: false },
       ],
       priceStatus: "indicative",
-      priceNote: "Seasonal reference rate. Confirm river access and current rafting season.",
+      priceNote:
+        "Seasonal reference rate. Confirm river access and current rafting season.",
     },
     duration: "Approximately half a day",
-    summary: "Take on the powerful rapids of the Zambezi River on a guided white-water rafting adventure below Victoria Falls.",
-    highlights: ["World-famous Zambezi rapids", "Professional rafting guides", "Spectacular Batoka Gorge"],
+    summary:
+      "Take on the powerful rapids of the Zambezi River on a guided white-water rafting adventure below Victoria Falls.",
+    highlights: [
+      "World-famous Zambezi rapids",
+      "Professional rafting guides",
+      "Spectacular Batoka Gorge",
+    ],
     included: ["Rafting equipment", "Professional guides", "Safety briefing"],
     excluded: ["Applicable fees if not included", "Transfers unless confirmed"],
-    requirements: ["Swimming ability may be required", "Age and fitness restrictions apply"],
+    requirements: [
+      "Swimming ability may be required",
+      "Age and fitness restrictions apply",
+    ],
     availability: "Seasonal; dependent on water levels and river conditions.",
     featured: true,
     seo: {
       metaTitle: "White Water Rafting | Victoria Falls Zimbabwe",
-      metaDescription: "Experience exciting white-water rafting on the Zambezi River below Victoria Falls in the spectacular Batoka Gorge.",
-      keywords: ["Victoria Falls White Water Rafting", "Zambezi Rafting", "Batoka Gorge Rafting"],
+      metaDescription:
+        "Experience exciting white-water rafting on the Zambezi River below Victoria Falls in the spectacular Batoka Gorge.",
+      keywords: [
+        "Victoria Falls White Water Rafting",
+        "Zambezi Rafting",
+        "Batoka Gorge Rafting",
+      ],
     },
   },
   {
@@ -599,24 +805,38 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     tags: ["Adventure", "Adrenaline"],
     pricing: {
       currency: "USD",
-      priceFrom: 131,
+      priceFrom: 134,
       priceType: "per_person",
-      additionalFees: [
-        { name: "Activity Fee", amount: 6, included: false },
-      ],
+      additionalFees: [{ name: "Activity Fee", amount: 6, included: false }],
       priceStatus: "indicative",
     },
     duration: "Approximately 1–2 hours",
-    summary: "Take an exhilarating leap into the Batoka Gorge on a thrilling gorge swing adventure near Victoria Falls.",
-    highlights: ["Gorge swing experience", "Dramatic gorge scenery", "Professional activity crew"],
+    summary:
+      "Take an exhilarating leap into the Batoka Gorge on a thrilling gorge swing adventure near Victoria Falls.",
+    highlights: [
+      "Gorge swing experience",
+      "Dramatic gorge scenery",
+      "Professional activity crew",
+    ],
     included: ["Safety equipment", "Activity briefing", "Gorge swing"],
-    excluded: ["Applicable activity fees if not included", "Transfers unless confirmed"],
-    requirements: ["Weight restrictions apply", "Minimum age restrictions apply"],
+    excluded: [
+      "Applicable activity fees if not included",
+      "Transfers unless confirmed",
+    ],
+    requirements: [
+      "Weight restrictions apply",
+      "Minimum age restrictions apply",
+    ],
     availability: "Subject to weather and operator availability.",
     seo: {
       metaTitle: "Gorge Swing | Victoria Falls Adventure",
-      metaDescription: "Experience the thrill of a gorge swing over the dramatic Batoka Gorge near Victoria Falls, Zimbabwe.",
-      keywords: ["Victoria Falls Gorge Swing", "Batoka Gorge Swing", "Zimbabwe Adventure Activities"],
+      metaDescription:
+        "Experience the thrill of a gorge swing over the dramatic Batoka Gorge near Victoria Falls, Zimbabwe.",
+      keywords: [
+        "Victoria Falls Gorge Swing",
+        "Batoka Gorge Swing",
+        "Zimbabwe Adventure Activities",
+      ],
     },
   },
   {
@@ -630,21 +850,35 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
       currency: "USD",
       priceFrom: 201,
       priceType: "per_person",
-      additionalFees: [],
+      additionalFees: [{ name: "Activity Fee", amount: 6, included: false }],
       priceStatus: "indicative",
-      priceNote: "Confirm whether the quoted rate is per person or per tandem booking.",
+      priceNote:
+        "Confirm whether the quoted rate is per person or per tandem booking.",
     },
     duration: "Approximately 1–2 hours",
-    summary: "Share an adrenaline-filled tandem gorge swing experience above the dramatic Batoka Gorge.",
-    highlights: ["Tandem gorge swing", "Shared adventure", "Batoka Gorge views"],
+    summary:
+      "Share an adrenaline-filled tandem gorge swing experience above the dramatic Batoka Gorge.",
+    highlights: [
+      "Tandem gorge swing",
+      "Shared adventure",
+      "Batoka Gorge views",
+    ],
     included: ["Safety equipment", "Activity briefing", "Tandem swing"],
     excluded: ["Transfers unless confirmed", "Additional fees if applicable"],
-    requirements: ["Combined and individual weight limits apply", "Operator approval required"],
+    requirements: [
+      "Combined and individual weight limits apply",
+      "Operator approval required",
+    ],
     availability: "Subject to weather and operator availability.",
     seo: {
       metaTitle: "Tandem Gorge Swing | Victoria Falls",
-      metaDescription: "Share an unforgettable tandem gorge swing adventure over the spectacular Batoka Gorge near Victoria Falls.",
-      keywords: ["Tandem Gorge Swing", "Victoria Falls Tandem Adventure", "Batoka Gorge Activities"],
+      metaDescription:
+        "Share an unforgettable tandem gorge swing adventure over the spectacular Batoka Gorge near Victoria Falls.",
+      keywords: [
+        "Tandem Gorge Swing",
+        "Victoria Falls Tandem Adventure",
+        "Batoka Gorge Activities",
+      ],
     },
   },
   {
@@ -658,22 +892,33 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
       currency: "USD",
       priceFrom: 162,
       priceType: "per_person",
-      additionalFees: [
-        { name: "Activity Fee", amount: 6, included: false },
-      ],
+      additionalFees: [{ name: "Activity Fee", amount: 6, included: false }],
       priceStatus: "indicative",
     },
     duration: "Approximately 1 hour",
-    summary: "Fly side by side with a companion on an exciting tandem zipline above the Batoka Gorge.",
-    highlights: ["Side-by-side zipline", "Spectacular gorge scenery", "Guided adventure"],
+    summary:
+      "Fly side by side with a companion on an exciting tandem zipline above the Batoka Gorge.",
+    highlights: [
+      "Side-by-side zipline",
+      "Spectacular gorge scenery",
+      "Guided adventure",
+    ],
     included: ["Zipline activity", "Safety equipment", "Safety briefing"],
     excluded: ["Applicable fees if not included", "Transfers unless confirmed"],
-    requirements: ["Weight restrictions apply", "Minimum age restrictions apply"],
+    requirements: [
+      "Weight restrictions apply",
+      "Minimum age restrictions apply",
+    ],
     availability: "Subject to weather and operator availability.",
     seo: {
       metaTitle: "Tandem Zipline | Victoria Falls",
-      metaDescription: "Enjoy a tandem zipline adventure over the Batoka Gorge with spectacular scenery near Victoria Falls.",
-      keywords: ["Victoria Falls Tandem Zipline", "Batoka Gorge Zipline", "Tandem Zipline Zimbabwe"],
+      metaDescription:
+        "Enjoy a tandem zipline adventure over the Batoka Gorge with spectacular scenery near Victoria Falls.",
+      keywords: [
+        "Victoria Falls Tandem Zipline",
+        "Batoka Gorge Zipline",
+        "Tandem Zipline Zimbabwe",
+      ],
     },
   },
   {
@@ -685,24 +930,32 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     tags: ["Adventure", "Adrenaline"],
     pricing: {
       currency: "USD",
-      priceFrom: 69,
+      priceFrom: 70,
       priceType: "per_person",
-      additionalFees: [
-        { name: "Activity Fee", amount: 6, included: false },
-      ],
+      additionalFees: [{ name: "Activity Fee", amount: 6, included: false }],
       priceStatus: "indicative",
     },
     duration: "Approximately 1 hour",
-    summary: "Enjoy a thrilling horizontal flight across the Batoka Gorge on the Flying Fox adventure near Victoria Falls.",
-    highlights: ["Horizontal gorge flight", "Panoramic gorge views", "Adrenaline-filled experience"],
+    summary:
+      "Enjoy a thrilling horizontal flight across the Batoka Gorge on the Flying Fox adventure near Victoria Falls.",
+    highlights: [
+      "Horizontal gorge flight",
+      "Panoramic gorge views",
+      "Adrenaline-filled experience",
+    ],
     included: ["Flying Fox activity", "Safety equipment", "Safety briefing"],
     excluded: ["Applicable fees if not included", "Transfers unless confirmed"],
     requirements: ["Weight and age restrictions apply"],
     availability: "Subject to weather and operator availability.",
     seo: {
       metaTitle: "Flying Fox | Victoria Falls Adventure",
-      metaDescription: "Experience the Victoria Falls Flying Fox and soar horizontally across the spectacular Batoka Gorge.",
-      keywords: ["Victoria Falls Flying Fox", "Batoka Gorge Flying Fox", "Flying Fox Zimbabwe"],
+      metaDescription:
+        "Experience the Victoria Falls Flying Fox and soar horizontally across the spectacular Batoka Gorge.",
+      keywords: [
+        "Victoria Falls Flying Fox",
+        "Batoka Gorge Flying Fox",
+        "Flying Fox Zimbabwe",
+      ],
     },
   },
   {
@@ -714,24 +967,35 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     tags: ["Adventure", "Guided", "Canopy"],
     pricing: {
       currency: "USD",
-      priceFrom: 81,
+      priceFrom: 80,
       priceType: "per_person",
-      additionalFees: [
-        { name: "Activity Fee", amount: 6, included: false },
-      ],
+      additionalFees: [{ name: "Activity Fee", amount: 6, included: false }],
       priceStatus: "indicative",
     },
     duration: "Approximately 2 hours",
-    summary: "Explore the forest canopy and Batoka Gorge through a series of elevated walkways, bridges and zipline sections.",
-    highlights: ["Multiple canopy platforms", "Suspension bridges", "Gorge scenery"],
+    summary:
+      "Explore the forest canopy and Batoka Gorge through a series of elevated walkways, bridges and zipline sections.",
+    highlights: [
+      "Multiple canopy platforms",
+      "Suspension bridges",
+      "Gorge scenery",
+    ],
     included: ["Guided canopy tour", "Safety equipment", "Activity briefing"],
     excluded: ["Applicable fees if not included", "Transfers unless confirmed"],
-    requirements: ["Follow guide instructions", "Age and weight restrictions may apply"],
+    requirements: [
+      "Follow guide instructions",
+      "Age and weight restrictions may apply",
+    ],
     availability: "Subject to weather and operator availability.",
     seo: {
       metaTitle: "Victoria Falls Canopy Tour | Batoka Gorge",
-      metaDescription: "Discover the Batoka Gorge from above on a guided Victoria Falls canopy tour with bridges and thrilling zipline sections.",
-      keywords: ["Victoria Falls Canopy Tour", "Batoka Gorge Canopy Tour", "Zimbabwe Canopy Adventure"],
+      metaDescription:
+        "Discover the Batoka Gorge from above on a guided Victoria Falls canopy tour with bridges and thrilling zipline sections.",
+      keywords: [
+        "Victoria Falls Canopy Tour",
+        "Batoka Gorge Canopy Tour",
+        "Zimbabwe Canopy Adventure",
+      ],
     },
   },
   {
@@ -743,24 +1007,32 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     tags: ["Adventure", "Adrenaline", "Zipline"],
     pricing: {
       currency: "USD",
-      priceFrom: 90,
+      priceFrom: 108,
       priceType: "per_person",
-      additionalFees: [
-        { name: "Activity Fee", amount: 6, included: false },
-      ],
+      additionalFees: [{ name: "Activity Fee", amount: 6, included: false }],
       priceStatus: "indicative",
     },
     duration: "Approximately 1 hour",
-    summary: "Experience the excitement of a zipline ride above the Batoka Gorge near Victoria Falls.",
-    highlights: ["Zipline adventure", "Batoka Gorge views", "Professional activity crew"],
+    summary:
+      "Experience the excitement of a zipline ride above the Batoka Gorge near Victoria Falls.",
+    highlights: [
+      "Zipline adventure",
+      "Batoka Gorge views",
+      "Professional activity crew",
+    ],
     included: ["Zipline activity", "Safety equipment", "Safety briefing"],
     excluded: ["Applicable fees if not included", "Transfers unless confirmed"],
     requirements: ["Weight and age restrictions apply"],
     availability: "Subject to weather and operator availability.",
     seo: {
       metaTitle: "Zipline Experience | Victoria Falls Zimbabwe",
-      metaDescription: "Book a Victoria Falls zipline experience and enjoy an exciting ride over the spectacular Batoka Gorge.",
-      keywords: ["Victoria Falls Zipline", "Batoka Gorge Zipline", "Zimbabwe Zipline Adventure"],
+      metaDescription:
+        "Book a Victoria Falls zipline experience and enjoy an exciting ride over the spectacular Batoka Gorge.",
+      keywords: [
+        "Victoria Falls Zipline",
+        "Batoka Gorge Zipline",
+        "Zimbabwe Zipline Adventure",
+      ],
     },
   },
   {
@@ -776,19 +1048,34 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
       priceType: "per_person",
       additionalFees: [],
       priceStatus: "indicative",
-      priceNote: "Confirm current operator rate, bridge access and applicable fees.",
+      priceNote:
+        "Confirm current operator rate, bridge access and applicable fees.",
     },
     duration: "Approximately 1–2 hours",
-    summary: "Take the ultimate leap from Victoria Falls Bridge on one of the region's most iconic adrenaline adventures.",
-    highlights: ["Bungee jump from Victoria Falls Bridge", "Spectacular gorge views", "Professional jump crew"],
+    summary:
+      "Take the ultimate leap from Victoria Falls Bridge on one of the region's most iconic adrenaline adventures.",
+    highlights: [
+      "Bungee jump from Victoria Falls Bridge",
+      "Spectacular gorge views",
+      "Professional jump crew",
+    ],
     included: ["Bungee jump", "Safety equipment", "Safety briefing"],
     excluded: ["Transfers unless confirmed", "Personal expenses"],
-    requirements: ["Strict weight restrictions apply", "Health screening and operator approval required"],
-    availability: "Subject to bridge access, weather and operator availability.",
+    requirements: [
+      "Strict weight restrictions apply",
+      "Health screening and operator approval required",
+    ],
+    availability:
+      "Subject to bridge access, weather and operator availability.",
     seo: {
       metaTitle: "Victoria Falls Bungee Jump | Zimbabwe",
-      metaDescription: "Experience the iconic Victoria Falls Bridge bungee jump with breathtaking views of the Batoka Gorge.",
-      keywords: ["Victoria Falls Bungee Jump", "Victoria Falls Bridge Bungee", "Zimbabwe Adrenaline Activities"],
+      metaDescription:
+        "Experience the iconic Victoria Falls Bridge bungee jump with breathtaking views of the Batoka Gorge.",
+      keywords: [
+        "Victoria Falls Bungee Jump",
+        "Victoria Falls Bridge Bungee",
+        "Zimbabwe Adrenaline Activities",
+      ],
     },
   },
   {
@@ -800,23 +1087,36 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     tags: ["Adventure", "Quad Biking", "Off Road"],
     pricing: {
       currency: "USD",
-      priceFrom: 60,
+      priceFrom: 75,
       priceType: "per_person",
       additionalFees: [],
       priceStatus: "indicative",
       priceNote: "Confirm route, ride duration and transfer inclusions.",
     },
     duration: "Approximately 1–2 hours",
-    summary: "Explore the landscapes around Victoria Falls on an exciting guided quad biking adventure.",
-    highlights: ["Guided quad biking", "Off-road scenery", "Adventure outside town"],
+    summary:
+      "Explore the landscapes around Victoria Falls on an exciting guided quad biking adventure.",
+    highlights: [
+      "Guided quad biking",
+      "Off-road scenery",
+      "Adventure outside town",
+    ],
     included: ["Quad bike", "Safety equipment", "Guide and briefing"],
     excluded: ["Transfers unless confirmed", "Personal expenses"],
-    requirements: ["Driving licence may be required", "Minimum age and weight restrictions apply"],
+    requirements: [
+      "Driving licence may be required",
+      "Minimum age and weight restrictions apply",
+    ],
     availability: "Subject to weather and operator availability.",
     seo: {
       metaTitle: "Quad Bike Adventure | Victoria Falls Zimbabwe",
-      metaDescription: "Explore the countryside around Victoria Falls on a guided quad bike adventure through scenic off-road trails.",
-      keywords: ["Victoria Falls Quad Biking", "Zimbabwe Quad Bike", "Victoria Falls Adventure"],
+      metaDescription:
+        "Explore the countryside around Victoria Falls on a guided quad bike adventure through scenic off-road trails.",
+      keywords: [
+        "Victoria Falls Quad Biking",
+        "Zimbabwe Quad Bike",
+        "Victoria Falls Adventure",
+      ],
     },
   },
   {
@@ -837,16 +1137,26 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
       priceNote: "Confirm safari location and vehicle inclusions.",
     },
     duration: "Approximately 2–3 hours",
-    summary: "Discover the wildlife around Victoria Falls on a guided safari through the surrounding wilderness.",
-    highlights: ["Wildlife viewing", "Experienced safari guide", "African landscapes"],
+    summary:
+      "Discover the wildlife around Victoria Falls on a guided safari through the surrounding wilderness.",
+    highlights: [
+      "Wildlife viewing",
+      "Experienced safari guide",
+      "African landscapes",
+    ],
     included: ["Safari vehicle", "Professional guide"],
     excluded: ["Park fees if not included", "Transfers unless confirmed"],
     requirements: ["Wildlife sightings are not guaranteed"],
     availability: "Morning and afternoon departures subject to availability.",
     seo: {
       metaTitle: "Wildlife Safari | Victoria Falls Zimbabwe",
-      metaDescription: "Discover African wildlife on a guided safari experience around Victoria Falls, Zimbabwe.",
-      keywords: ["Victoria Falls Wildlife Safari", "Zimbabwe Safari", "Victoria Falls Game Viewing"],
+      metaDescription:
+        "Discover African wildlife on a guided safari experience around Victoria Falls, Zimbabwe.",
+      keywords: [
+        "Victoria Falls Wildlife Safari",
+        "Zimbabwe Safari",
+        "Victoria Falls Game Viewing",
+      ],
     },
   },
   {
@@ -865,16 +1175,26 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
       priceNote: "Confirm the specific conservation operator and programme.",
     },
     duration: "Approximately 2–3 hours",
-    summary: "Discover big cat conservation initiatives near Victoria Falls through an educational wildlife experience.",
-    highlights: ["Learn about big cat conservation", "Wildlife education", "Guided experience"],
+    summary:
+      "Discover big cat conservation initiatives near Victoria Falls through an educational wildlife experience.",
+    highlights: [
+      "Learn about big cat conservation",
+      "Wildlife education",
+      "Guided experience",
+    ],
     included: ["Guided programme", "Conservation interpretation"],
     excluded: ["Transfers unless confirmed", "Personal expenses"],
     requirements: ["Follow animal welfare and safety instructions"],
     availability: "Subject to programme and operator availability.",
     seo: {
       metaTitle: "Big Cat Conservation Experience | Victoria Falls",
-      metaDescription: "Learn about big cat conservation through an educational wildlife experience near Victoria Falls, Zimbabwe.",
-      keywords: ["Victoria Falls Big Cat Conservation", "Zimbabwe Wildlife Conservation", "Big Cat Experience"],
+      metaDescription:
+        "Learn about big cat conservation through an educational wildlife experience near Victoria Falls, Zimbabwe.",
+      keywords: [
+        "Victoria Falls Big Cat Conservation",
+        "Zimbabwe Wildlife Conservation",
+        "Big Cat Experience",
+      ],
     },
   },
   {
@@ -886,23 +1206,36 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     tags: ["Wildlife", "Conservation", "Elephants"],
     pricing: {
       currency: "USD",
-      priceFrom: 148,
+      priceFrom: 170,
       priceType: "per_person",
-      additionalFees: [],
+      additionalFees: [
+        { name: "National Park Fee", amount: 10, included: false },
+      ],
       priceStatus: "indicative",
-      priceNote: "Confirm the exact operator, animal welfare policy and interaction format.",
+      priceNote:
+        "Confirm the exact operator, animal welfare policy and interaction format.",
     },
     duration: "Approximately 1–2 hours",
-    summary: "Discover elephants through an educational wildlife experience focused on understanding these remarkable animals.",
-    highlights: ["Learn about elephant behaviour", "Guided wildlife interpretation", "Educational experience"],
+    summary:
+      "Discover elephants through an educational wildlife experience focused on understanding these remarkable animals.",
+    highlights: [
+      "Learn about elephant behaviour",
+      "Guided wildlife interpretation",
+      "Educational experience",
+    ],
     included: ["Guided programme", "Educational interpretation"],
     excluded: ["Transfers unless confirmed", "Personal expenses"],
     requirements: ["Follow operator animal welfare and safety rules"],
     availability: "Subject to operator and animal welfare protocols.",
     seo: {
       metaTitle: "Elephant Experience | Victoria Falls Zimbabwe",
-      metaDescription: "Discover elephant behaviour and conservation through an educational elephant experience near Victoria Falls.",
-      keywords: ["Victoria Falls Elephant Experience", "Zimbabwe Elephant Conservation", "Elephant Interaction"],
+      metaDescription:
+        "Discover elephant behaviour and conservation through an educational elephant experience near Victoria Falls.",
+      keywords: [
+        "Victoria Falls Elephant Experience",
+        "Zimbabwe Elephant Conservation",
+        "Elephant Interaction",
+      ],
     },
   },
   {
@@ -914,14 +1247,18 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     tags: ["Wildlife", "Elephant"],
     pricing: {
       currency: "USD",
-      priceFrom: 150,
+      priceFrom: 175,
       priceType: "per_person",
-      additionalFees: [],
+      additionalFees: [
+        { name: "National Park Fee", amount: 10, included: false },
+      ],
       priceStatus: "needs_confirmation",
-      priceNote: "Do not publish until a specific operator, activity and ethical/welfare credentials have been verified.",
+      priceNote:
+        "Do not publish until a specific operator, activity and ethical/welfare credentials have been verified.",
     },
     duration: "To be confirmed",
-    summary: "Enquire about elephant-related wildlife experiences in the Victoria Falls region and their operator practices.",
+    summary:
+      "Enquire about elephant-related wildlife experiences in the Victoria Falls region and their operator practices.",
     highlights: ["Wildlife education", "Learn about elephant behaviour"],
     included: ["To be confirmed with operator"],
     excluded: ["To be confirmed"],
@@ -929,8 +1266,74 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     availability: "To be confirmed.",
     seo: {
       metaTitle: "Elephant Experiences | Victoria Falls",
-      metaDescription: "Explore elephant experiences around Victoria Falls and learn about elephant behaviour and wildlife conservation.",
-      keywords: ["Victoria Falls Elephant Activities", "Zimbabwe Elephant Experience", "Elephant Wildlife Experience"],
+      metaDescription:
+        "Explore elephant experiences around Victoria Falls and learn about elephant behaviour and wildlife conservation.",
+      keywords: [
+        "Victoria Falls Elephant Activities",
+        "Zimbabwe Elephant Experience",
+        "Elephant Wildlife Experience",
+      ],
+    },
+  },
+  {
+    slug: "full-day-chobe-safari",
+    title: "Full Day Chobe Safari",
+    category: "safari",
+    location: "Chobe National Park",
+    country: "Zambia",
+    tags: ["Wildlife", "Safari", "Chobe"],
+    pricing: {
+      currency: "USD",
+      priceFrom: 150,
+      priceType: "per_person",
+      additionalFees: [
+        { name: "National Park Fee", amount: 25, included: false },
+      ],
+      priceStatus: "indicative",
+    },
+    duration: "Full day",
+    summary:
+      "Enjoy a full-day safari experience exploring Chobe National Park and its abundant wildlife.",
+    highlights: ["Chobe National Park", "Wildlife viewing", "Full-day safari"],
+    included: ["Safari experience", "Guide"],
+    excluded: ["National park fees", "Transfers unless confirmed"],
+    requirements: ["Advance booking recommended"],
+    availability: "Subject to border and park arrangements.",
+    seo: {
+      metaTitle: "Full Day Chobe Safari",
+      metaDescription:
+        "Explore Chobe National Park on a full-day safari experience.",
+      keywords: ["Chobe Safari", "Full Day Chobe Safari", "Botswana Safari"],
+    },
+  },
+  {
+    slug: "full-day-hwange-safari",
+    title: "Full Day Hwange Safari",
+    category: "safari",
+    location: "Hwange National Park",
+    country: "Zimbabwe",
+    tags: ["Wildlife", "Safari", "Hwange"],
+    pricing: {
+      currency: "USD",
+      priceFrom: 319,
+      priceType: "per_person",
+      additionalFees: [
+        { name: "National Park Fee", amount: 20, included: false },
+      ],
+      priceStatus: "indicative",
+    },
+    duration: "Full day",
+    summary: "Discover Hwange National Park on a full-day guided safari.",
+    highlights: ["Hwange National Park", "Wildlife viewing", "Full-day safari"],
+    included: ["Safari experience", "Guide"],
+    excluded: ["National park fees", "Transfers unless confirmed"],
+    requirements: ["Advance booking recommended"],
+    availability: "Subject to park and guide availability.",
+    seo: {
+      metaTitle: "Full Day Hwange Safari",
+      metaDescription:
+        "Explore Hwange National Park on a full-day safari experience.",
+      keywords: ["Hwange Safari", "Full Day Hwange Safari", "Zimbabwe Safari"],
     },
   },
   {
@@ -942,23 +1345,39 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     tags: ["Wildlife", "Conservation", "Big Cats"],
     pricing: {
       currency: "USD",
-      priceFrom: 160,
+      priceFrom: 173,
       priceType: "per_person",
-      additionalFees: [],
+      additionalFees: [
+        { name: "National Park Fee", amount: 17, included: false },
+      ],
       priceStatus: "indicative",
-      priceNote: "Confirm operator, conservation programme and animal welfare standards.",
+      priceNote:
+        "Confirm operator, conservation programme and animal welfare standards.",
     },
     duration: "Approximately 2–3 hours",
-    summary: "Explore a guided lion-related wildlife programme near Victoria Falls, with a focus on conservation and education.",
-    highlights: ["Learn about lion conservation", "Wildlife interpretation", "Guided programme"],
+    summary:
+      "Explore a guided lion-related wildlife programme near Victoria Falls, with a focus on conservation and education.",
+    highlights: [
+      "Learn about lion conservation",
+      "Wildlife interpretation",
+      "Guided programme",
+    ],
     included: ["Guided programme", "Educational briefing"],
     excluded: ["Transfers unless confirmed", "Personal expenses"],
-    requirements: ["Operator age and safety restrictions apply", "Verify programme ethics"],
+    requirements: [
+      "Operator age and safety restrictions apply",
+      "Verify programme ethics",
+    ],
     availability: "Subject to operator availability and programme conditions.",
     seo: {
       metaTitle: "Lion Experience | Victoria Falls Zimbabwe",
-      metaDescription: "Discover lion conservation programmes and wildlife education experiences around Victoria Falls, Zimbabwe.",
-      keywords: ["Victoria Falls Lion Experience", "Zimbabwe Lion Conservation", "Lion Walking Experience"],
+      metaDescription:
+        "Discover lion conservation programmes and wildlife education experiences around Victoria Falls, Zimbabwe.",
+      keywords: [
+        "Victoria Falls Lion Experience",
+        "Zimbabwe Lion Conservation",
+        "Lion Walking Experience",
+      ],
     },
   },
   {
@@ -970,23 +1389,36 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     tags: ["Wildlife", "Conservation", "Cheetah"],
     pricing: {
       currency: "USD",
-      priceFrom: 160,
+      priceFrom: 173,
       priceType: "per_person",
       additionalFees: [],
       priceStatus: "indicative",
       priceNote: "Confirm operator and the exact programme before publishing.",
     },
     duration: "Approximately 2–3 hours",
-    summary: "Learn about cheetahs and wildlife conservation through a guided educational programme near Victoria Falls.",
-    highlights: ["Cheetah education", "Conservation interpretation", "Guided wildlife programme"],
+    summary:
+      "Learn about cheetahs and wildlife conservation through a guided educational programme near Victoria Falls.",
+    highlights: [
+      "Cheetah education",
+      "Conservation interpretation",
+      "Guided wildlife programme",
+    ],
     included: ["Guided programme", "Educational briefing"],
     excluded: ["Transfers unless confirmed", "Personal expenses"],
-    requirements: ["Verify animal welfare practices", "Operator restrictions apply"],
+    requirements: [
+      "Verify animal welfare practices",
+      "Operator restrictions apply",
+    ],
     availability: "Subject to operator availability.",
     seo: {
       metaTitle: "Cheetah Experience | Victoria Falls Zimbabwe",
-      metaDescription: "Learn about cheetahs and wildlife conservation through a guided experience near Victoria Falls, Zimbabwe.",
-      keywords: ["Victoria Falls Cheetah Experience", "Zimbabwe Cheetah Conservation", "Cheetah Walking"],
+      metaDescription:
+        "Learn about cheetahs and wildlife conservation through a guided experience near Victoria Falls, Zimbabwe.",
+      keywords: [
+        "Victoria Falls Cheetah Experience",
+        "Zimbabwe Cheetah Conservation",
+        "Cheetah Walking",
+      ],
     },
   },
   {
@@ -998,24 +1430,34 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     tags: ["Wildlife", "Safari", "Game Drive"],
     pricing: {
       currency: "USD",
-      priceFrom: 79,
+      priceFrom: 85,
       priceType: "per_person",
       additionalFees: [
-        { name: "National Park Fee", amount: 18, included: false },
+        { name: "National Park Fee", amount: 17, included: false },
       ],
       priceStatus: "indicative",
     },
     duration: "Approximately 2–3 hours",
-    summary: "Explore Zambezi National Park on a guided game drive in search of elephants, buffalo, giraffes and other African wildlife.",
-    highlights: ["Guided game drive", "Zambezi wilderness", "Wildlife viewing opportunities"],
+    summary:
+      "Explore Zambezi National Park on a guided game drive in search of elephants, buffalo, giraffes and other African wildlife.",
+    highlights: [
+      "Guided game drive",
+      "Zambezi wilderness",
+      "Wildlife viewing opportunities",
+    ],
     included: ["Safari vehicle", "Professional guide"],
     excluded: ["Park fees if not included", "Transfers unless confirmed"],
     requirements: ["Wildlife sightings are not guaranteed"],
     availability: "Morning and afternoon departures subject to availability.",
     seo: {
       metaTitle: "Zambezi National Park Game Drive | Zimbabwe",
-      metaDescription: "Discover wildlife in Zambezi National Park on a guided game drive near Victoria Falls, Zimbabwe.",
-      keywords: ["Zambezi National Park Game Drive", "Victoria Falls Safari", "Zimbabwe Game Drive"],
+      metaDescription:
+        "Discover wildlife in Zambezi National Park on a guided game drive near Victoria Falls, Zimbabwe.",
+      keywords: [
+        "Zambezi National Park Game Drive",
+        "Victoria Falls Safari",
+        "Zimbabwe Game Drive",
+      ],
     },
   },
   {
@@ -1029,21 +1471,37 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
       currency: "USD",
       priceFrom: 150,
       priceType: "per_person",
-      additionalFees: [],
+      additionalFees: [
+        { name: "National Park Fee", amount: 17, included: false },
+      ],
       priceStatus: "indicative",
-      priceNote: "Reserve, transfer, duration and inclusions must be confirmed.",
+      priceNote:
+        "Reserve, transfer, duration and inclusions must be confirmed.",
     },
     duration: "Approximately 3–4 hours",
-    summary: "Enjoy a guided safari experience in a private game reserve near the Victoria Falls region.",
-    highlights: ["Private reserve setting", "Guided wildlife viewing", "African wilderness"],
+    summary:
+      "Enjoy a guided safari experience in a private game reserve near the Victoria Falls region.",
+    highlights: [
+      "Private reserve setting",
+      "Guided wildlife viewing",
+      "African wilderness",
+    ],
     included: ["Game drive", "Professional guide"],
-    excluded: ["Transfers unless confirmed", "Applicable reserve fees if not included"],
+    excluded: [
+      "Transfers unless confirmed",
+      "Applicable reserve fees if not included",
+    ],
     requirements: ["Reserve access subject to availability"],
     availability: "Subject to reserve operating schedules.",
     seo: {
       metaTitle: "Private Game Reserve Safari | Victoria Falls",
-      metaDescription: "Discover African wildlife on a guided private game reserve safari near Victoria Falls, Zimbabwe.",
-      keywords: ["Private Game Reserve Safari", "Victoria Falls Private Safari", "Zimbabwe Wildlife"],
+      metaDescription:
+        "Discover African wildlife on a guided private game reserve safari near Victoria Falls, Zimbabwe.",
+      keywords: [
+        "Private Game Reserve Safari",
+        "Victoria Falls Private Safari",
+        "Zimbabwe Wildlife",
+      ],
     },
   },
   {
@@ -1055,25 +1513,39 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     tags: ["Wildlife", "Dining", "Night Safari"],
     pricing: {
       currency: "USD",
-      priceFrom: 159,
+      priceFrom: 195,
       priceType: "per_person",
       additionalFees: [
-        { name: "National Park Fee", amount: 18, included: false },
+        { name: "National Park Fee", amount: 10, included: false },
       ],
       priceStatus: "indicative",
-      priceNote: "Confirm the night-drive route, dinner arrangements and applicable park fees.",
+      priceNote:
+        "Confirm the night-drive route, dinner arrangements and applicable park fees.",
     },
     duration: "Approximately 3–4 hours",
-    summary: "Experience the African bush after dark with a guided night drive followed by a memorable outdoor dinner.",
-    highlights: ["Night-time wildlife viewing", "Guided safari drive", "Bush dining experience"],
+    summary:
+      "Experience the African bush after dark with a guided night drive followed by a memorable outdoor dinner.",
+    highlights: [
+      "Night-time wildlife viewing",
+      "Guided safari drive",
+      "Bush dining experience",
+    ],
     included: ["Night drive", "Dinner", "Guide"],
     excluded: ["Park fees if not included", "Transfers unless confirmed"],
-    requirements: ["Wildlife sightings are not guaranteed", "Advance reservation recommended"],
+    requirements: [
+      "Wildlife sightings are not guaranteed",
+      "Advance reservation recommended",
+    ],
     availability: "Evening departures subject to weather and park regulations.",
     seo: {
       metaTitle: "Zambezi Night Drive & Bush Dinner | Victoria Falls",
-      metaDescription: "Experience a guided Zambezi night safari and enjoy an unforgettable bush dinner near Victoria Falls.",
-      keywords: ["Zambezi Night Drive", "Victoria Falls Bush Dinner", "Zimbabwe Night Safari"],
+      metaDescription:
+        "Experience a guided Zambezi night safari and enjoy an unforgettable bush dinner near Victoria Falls.",
+      keywords: [
+        "Zambezi Night Drive",
+        "Victoria Falls Bush Dinner",
+        "Zimbabwe Night Safari",
+      ],
     },
   },
   {
@@ -1085,23 +1557,40 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     tags: ["Wildlife", "Safari", "Rhino"],
     pricing: {
       currency: "USD",
-      priceFrom: 100,
+      priceFrom: 125,
       priceType: "per_person",
       additionalFees: [],
       priceStatus: "needs_confirmation",
-      priceNote: "Confirm current Zambia Wildlife Authority fees, reserve access and operator quotation.",
+      priceNote:
+        "Confirm current Zambia Wildlife Authority fees, reserve access and operator quotation.",
     },
     duration: "Approximately 2–3 hours",
-    summary: "Discover Zambia's wildlife on a guided safari in Mosi-oa-Tunya National Park, known for its white rhino tracking opportunities.",
-    highlights: ["Rhino tracking opportunities", "Mosi-oa-Tunya National Park", "Guided wildlife experience"],
+    summary:
+      "Discover Zambia's wildlife on a guided safari in Mosi-oa-Tunya National Park, known for its white rhino tracking opportunities.",
+    highlights: [
+      "Rhino tracking opportunities",
+      "Mosi-oa-Tunya National Park",
+      "Guided wildlife experience",
+    ],
     included: ["Professional guide", "Safari vehicle"],
-    excluded: ["Park and conservation fees unless confirmed", "Transfers unless confirmed"],
-    requirements: ["Wildlife sightings are not guaranteed", "Follow guide instructions"],
+    excluded: [
+      "Park and conservation fees unless confirmed",
+      "Transfers unless confirmed",
+    ],
+    requirements: [
+      "Wildlife sightings are not guaranteed",
+      "Follow guide instructions",
+    ],
     availability: "Subject to park regulations and operator availability.",
     seo: {
       metaTitle: "Rhino Safari | Mosi-oa-Tunya National Park Zambia",
-      metaDescription: "Discover Zambia's white rhinos on a guided wildlife safari in Mosi-oa-Tunya National Park near Livingstone.",
-      keywords: ["Zambia Rhino Safari", "Mosi oa Tunya Rhino Tracking", "Livingstone Wildlife Safari"],
+      metaDescription:
+        "Discover Zambia's white rhinos on a guided wildlife safari in Mosi-oa-Tunya National Park near Livingstone.",
+      keywords: [
+        "Zambia Rhino Safari",
+        "Mosi oa Tunya Rhino Tracking",
+        "Livingstone Wildlife Safari",
+      ],
     },
   },
   {
@@ -1113,26 +1602,48 @@ export const experienceCatalog: ExperienceCatalogItem[] = [
     tags: ["Guided", "Walking", "Nature"],
     pricing: {
       currency: "USD",
-      priceFrom: 30,
+      priceFrom: 25,
       priceType: "per_person",
       additionalFees: [
-        { name: "Victoria Falls Rainforest Park Entry", amount: 58, included: false },
+        {
+          name: "Victoria Falls Rainforest Park Entry",
+          amount: 58,
+          included: false,
+        },
       ],
       priceStatus: "indicative",
-      priceNote: "Verify the applicable visitor nationality category and park entry fee before quoting.",
+      priceNote:
+        "Verify the applicable visitor nationality category and park entry fee before quoting.",
     },
     duration: "Approximately 2–3 hours",
-    summary: "Explore the Zimbabwean side of Victoria Falls with a knowledgeable guide and discover the waterfall's viewpoints, history and natural beauty.",
-    highlights: ["Guided rainforest walk", "Multiple waterfall viewpoints", "History and geology of Victoria Falls"],
+    summary:
+      "Explore the Zimbabwean side of Victoria Falls with a knowledgeable guide and discover the waterfall's viewpoints, history and natural beauty.",
+    highlights: [
+      "Guided rainforest walk",
+      "Multiple waterfall viewpoints",
+      "History and geology of Victoria Falls",
+    ],
     included: ["Professional guide", "Guided walking tour"],
-    excluded: ["National park entrance fee", "Transfers unless confirmed", "Personal expenses"],
-    requirements: ["Comfortable walking shoes recommended", "Rain protection recommended"],
+    excluded: [
+      "National park entrance fee",
+      "Transfers unless confirmed",
+      "Personal expenses",
+    ],
+    requirements: [
+      "Comfortable walking shoes recommended",
+      "Rain protection recommended",
+    ],
     availability: "Generally available daily, subject to park operating hours.",
     featured: true,
     seo: {
       metaTitle: "Victoria Falls Guided Walking Tour | Zimbabwe",
-      metaDescription: "Explore the Zimbabwean rainforest on a guided Victoria Falls walking tour with spectacular waterfall viewpoints.",
-      keywords: ["Victoria Falls Guided Tour", "Victoria Falls Walking Tour", "Victoria Falls Rainforest Tour"],
+      metaDescription:
+        "Explore the Zimbabwean rainforest on a guided Victoria Falls walking tour with spectacular waterfall viewpoints.",
+      keywords: [
+        "Victoria Falls Guided Tour",
+        "Victoria Falls Walking Tour",
+        "Victoria Falls Rainforest Tour",
+      ],
     },
   },
 ];

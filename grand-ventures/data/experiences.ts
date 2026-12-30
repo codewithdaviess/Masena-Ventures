@@ -42,7 +42,7 @@ export function experienceTagSlug(tag: string) {
 export const experiences: Experience[] = experienceCatalog.map((item) => {
   const media = experienceMediaBySlug[item.slug];
   const galleryImages = media?.images ?? [placeholderImage];
-  const imageAlt = media?.alt ?? "Experience image coming soon";
+  const imageAlt = media?.alt ?? `${item.title} image coming soon`;
 
   return {
     ...item,

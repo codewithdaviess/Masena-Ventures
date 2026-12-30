@@ -10,12 +10,17 @@ export const metadata: Metadata = createPageMetadata({
   description:
     "Explore Victoria Falls, Livingstone, Chobe and Hwange through Masena Grand Ventures' experiences and travel offers.",
   path: "/destinations",
+  image: "/images/experiences/destinations-hero.webp",
+  imageAlt: "Destinations and landscapes across Southern Africa",
 });
 
 export default function DestinationsPage() {
   return (
     <>
-      <RouteHeader title="Destinations" />
+      <RouteHeader
+        title="Destinations"
+        backgroundImage="/images/experiences/destinations-hero.webp"
+      />
       <section className="mx-auto w-full max-w-7xl px-5 py-14 sm:px-8 sm:py-18 lg:px-12">
         <div className="max-w-3xl">
           <h2 className="text-lg font-bold text-foreground sm:text-2xl">

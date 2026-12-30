@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import type { ExperienceCategorySlug } from "@/app/experiences/experience-categories";
@@ -18,9 +19,16 @@ export default function ExperienceCategoryCard({
   return (
     <Link
       href={`/experiences/category/${slug}`}
-      className="group relative flex min-h-60 items-end justify-between gap-4 overflow-hidden rounded-xs bg-cover bg-center p-6 shadow-xl text-white"
-      style={{ backgroundImage: `url('${backgroundImage}')` }}
+      className="group relative flex min-h-60 items-end justify-between gap-4 overflow-hidden rounded-xs p-6 shadow-xl text-white"
     >
+      <Image
+        src={backgroundImage}
+        alt=""
+        aria-hidden="true"
+        fill
+        sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
+        className="object-cover transition-transform duration-500 group-hover:scale-105"
+      />
       <span
         aria-hidden="true"
         className="absolute inset-0 bg-linear-to-t from-black/80 via-black/25 to-transparent transition-colors duration-300 group-hover:from-black/90"

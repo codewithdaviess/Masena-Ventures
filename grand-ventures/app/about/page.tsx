@@ -8,12 +8,17 @@ export const metadata: Metadata = createPageMetadata({
   description:
     "Discover Masena Grand Ventures, with Victoria Falls and Livingstone experiences, Zambezi activities, safaris and transfer options.",
   path: "/about",
+  image: "/images/experiences/tours.jpeg",
+  imageAlt: "Visitors viewing Victoria Falls from the rainforest",
 });
 
 export default function AboutPage() {
   return (
     <>
-      <RouteHeader title="About Us" />
+      <RouteHeader
+        title="About Us"
+        backgroundImage="/images/experiences/tours.jpeg"
+      />
       <article className="mx-auto w-full max-w-7xl px-5 py-14 sm:px-8 sm:py-18 lg:px-12">
         <section
           aria-labelledby="about-intro"
@@ -34,49 +39,6 @@ export default function AboutPage() {
             Livingstone and the Zambezi region, from cultural visits and river
             cruises to scenic flights, safaris and private transfers.
           </p>
-        </section>
-
-        <section
-          aria-label="Masena Grand Ventures at a glance"
-          className="mx-auto mt-14 grid max-w-5xl grid-cols-2 gap-px overflow-hidden rounded-xs bg-border md:grid-cols-4"
-        >
-          {[
-            {
-              value: "500+",
-              label: "Happy Travellers",
-              description: "Guests who have experienced our journeys.",
-            },
-            {
-              value: "17+",
-              label: "Years of Experience",
-              description: "Experience in tourism and travel.",
-            },
-            {
-              value: "20+",
-              label: "Tour Experiences",
-              description: "Activities, excursions and unforgettable journeys.",
-            },
-            {
-              value: "2",
-              label: "Countries Explored",
-              description: "Experiences across Zimbabwe and Zambia.",
-            },
-          ].map((stat) => (
-            <div
-              key={stat.label}
-              className="bg-background px-5 py-8 text-center sm:px-6 sm:py-10"
-            >
-              <p className="text-3xl font-bold text-brand-blue sm:text-4xl">
-                {stat.value}
-              </p>
-              <h2 className="mt-3 text-base font-bold text-foreground">
-                {stat.label}
-              </h2>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                {stat.description}
-              </p>
-            </div>
-          ))}
         </section>
 
         <section

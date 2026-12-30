@@ -38,10 +38,10 @@ export default function Navbar() {
                 : "/images/general/masena-grand-logo-04.png"
             }
             alt="Masena Grand Ventures"
-            width={showLightNavbar ? 5001 : 2080}
-            height={showLightNavbar ? 1667 : 1050}
+            width={showLightNavbar ? 5001 : 6667}
+            height={showLightNavbar ? 1667 : 3334}
             quality={70}
-            sizes="(min-width: 1024px) 200px, 130px"
+            sizes="(min-width: 1024px) 180px, (min-width: 640px) 130px, 160px"
             className="h-auto w-40 object-contain sm:w-32.5 lg:w-45"
           />
         </Link>

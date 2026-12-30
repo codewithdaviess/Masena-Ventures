@@ -11,12 +11,17 @@ export const metadata: Metadata = createPageMetadata({
   description:
     "Contact Masena Grand Ventures about your travel plans and experiences in Victoria Falls.",
   path: "/contact",
+  image: "/images/experiences/villagetour19.jpeg",
+  imageAlt: "Guests at a Victoria Falls rainforest viewpoint",
 });
 
 export default function ContactPage() {
   return (
     <>
-      <RouteHeader title="Contact Us" />
+      <RouteHeader
+        title="Contact Us"
+        backgroundImage="/images/experiences/villagetour19.jpeg"
+      />
       <section
         aria-labelledby="contact-heading"
         className="px-5 py-16 text-foreground sm:px-8 sm:py-20 lg:px-12"

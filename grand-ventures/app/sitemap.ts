@@ -27,9 +27,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: experience.updatedAt ?? SITE_CONTENT_UPDATED_AT,
     images: [new URL(experience.image, SITE_URL).toString()],
   }));
-  const destinationRoutes = destinations.map(
-    (destination) => `/destinations/${destination.slug}`,
-  );
+  const destinationRoutes = destinations.map((destination) => ({
+    route: `/destinations/${destination.slug}`,
+    images: [new URL(destination.image, SITE_URL).toString()],
+  }));
 
   const routes: Array<{
     route: string;
@@ -38,7 +39,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     images?: string[];
   }> = [
     ...publicRoutes.map((route) => ({ route, priority: route === "/" ? 1 : 0.7 })),
-    ...destinationRoutes.map((route) => ({ route, priority: 0.8 })),
+    ...destinationRoutes.map(({ route, images }) => ({
+      route,
+      images,
+      priority: 0.8,
+    })),
     ...categoryRoutes.map((route) => ({ route, priority: 0.7 })),
     ...experienceRoutes.map(({ route, lastModified, images }) => ({
       route,
