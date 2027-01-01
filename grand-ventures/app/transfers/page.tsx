@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import ExperienceCard, {
   type ExperienceCardData,
 } from "@/components/experiences/ExperienceCard";
@@ -39,6 +40,18 @@ export default function TransfersPage() {
 
   return (
     <>
+      <Script
+        async
+        src="https://www.googletagmanager.com/gtm.js?id=GTM-MK9C8P4K"
+        strategy="afterInteractive"
+      />
+      <Script id="google-tag-manager-data-layer" strategy="afterInteractive">
+        {`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+        `}
+      </Script>
       <RouteHeader
         title="Transfers"
         description="Browse the airport, private and cross-border transfer options currently listed. Routes, schedules, vehicle details, availability and prices must be confirmed with our team before travel."

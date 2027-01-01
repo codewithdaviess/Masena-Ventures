@@ -195,20 +195,9 @@ export default function ContactEnquiryForm({
         />
       </label>
 
-      <div className="rounded-xs border border-border bg-muted p-4">
-        <p className="text-sm font-medium text-foreground">
-          Enquiry form coming soon
-        </p>
-        <p className="mt-1 text-sm leading-6 text-muted-foreground">
-          This form is a preview and is not connected yet. Please contact us by
-          phone or email using the details above.
-        </p>
-      </div>
-
       <button
         type="submit"
-        disabled
-        className="w-full min-h-12 cursor-not-allowed rounded-xs bg-brand-blue px-6 py-4 text-sm font-medium text-white opacity-60"
+        className="w-full min-h-12 rounded-xs bg-brand-blue px-6 py-4 text-sm font-medium text-white hover:bg-brand-blue/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
       >
         Start my enquiry
       </button>

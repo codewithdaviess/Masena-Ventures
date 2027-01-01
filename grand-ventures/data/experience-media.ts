@@ -144,11 +144,11 @@ export const experienceMediaBySlug: Record<string, ExperienceMedia> = {
     alt: "Extended helicopter flight over Victoria Falls and the Zambezi gorge",
   },
   "zambia-15-minute-microlight-flight": {
-    images: ["/images/experiences/air.jpg"],
+    images: ["/images/experiences/microlight-01.jpg"],
     alt: "Scenic flight over Victoria Falls and the Zambezi landscape",
   },
   "zambia-25-minute-microlight-flight": {
-    images: ["/images/experiences/air.jpg"],
+    images: ["/images/experiences/microlight-01.jpg"],
     alt: "Scenic microlight flight over Victoria Falls and the Zambezi landscape",
   },
   "victoria-falls-wildlife-safari-experience": numberedGallery(
@@ -199,19 +199,22 @@ export const experienceMediaBySlug: Record<string, ExperienceMedia> = {
     alt: "Safari vehicle on an evening night drive in the bush",
   },
   "zambia-rhino-safari-experience": {
-    images: ["/images/experiences/categories-safari.webp"],
-    alt: "Elephants in the African wilderness during a safari",
+    images: ["/images/experiences/rhino-01.jpg"],
+    alt: "White rhino during a guided safari near Livingstone",
   },
   "victoria-falls-guided-walking-tour": {
     images: ["/images/experiences/guided-tour-01.jpeg"],
     alt: "Visitors exploring Victoria Falls on a guided walking tour",
   },
   "simunye-theatre-experience": {
-    images: ["/images/experiences/tours.jpeg"],
+    images: ["/images/experiences/simunye-01.jpg"],
     alt: "Cultural theatre and entertainment experience in Victoria Falls",
   },
   "bamba-tram-sunrise-run": {
-    images: ["/images/experiences/tours.jpeg"],
+    images: [
+      "/images/experiences/bamba-tram-01.jpg",
+      "/images/experiences/bamba-tram-02.jpg",
+    ],
     alt: "Scenic sunrise tram experience around Victoria Falls",
   },
 };

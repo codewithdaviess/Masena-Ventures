@@ -6,7 +6,6 @@ import ExperienceBooking from "@/components/experiences/ExperienceBooking";
 import ExperienceBreadcrumbs from "@/components/experiences/ExperienceBreadcrumbs";
 import ExperienceEnquiry from "@/components/experiences/ExperienceEnquiry";
 import ExperienceGallery from "@/components/experiences/ExperienceGallery";
-import ExperienceReviews from "@/components/experiences/ExperienceReviews";
 import ExperienceSections from "@/components/experiences/ExperienceSections";
 import JsonLd from "@/components/seo/JsonLd";
 import { publishedExperiences } from "@/data/experiences";
@@ -115,13 +114,6 @@ export default async function ExperiencePage({
           <div className="self-start lg:sticky lg:top-24">
             <ExperienceEnquiry
               minimumPassengers={experience.minimumPassengers}
-            />
-          </div>
-          <div className="mt-8">
-            <ExperienceReviews
-              experienceSlug={experience.slug}
-              fallbackRating={experience.rating}
-              fallbackReviewCount={experience.reviewCount}
             />
           </div>
         </aside>

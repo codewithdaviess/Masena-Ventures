@@ -21,7 +21,8 @@ export default function ExperienceGallery({
     images.length > 0
       ? images
       : ["/images/experiences/experience-image-placeholder.svg"];
-  const featureImages = galleryImages.slice(0, 5);
+  const featureImages = galleryImages.slice(0, 4);
+  const galleryDotCount = 4;
   const getImageAlt = (index: number) =>
     imageAlts?.[index] || imageAlt || `${title} photo`;
   const [activeImage, setActiveImage] = useState(0);
@@ -79,28 +80,28 @@ export default function ExperienceGallery({
           aria-label="Choose gallery image"
           className="absolute inset-x-0 bottom-2 flex justify-center"
         >
-          <div className="relative h-4 w-28">
-            <span
-              aria-hidden="true"
-              className="absolute inset-x-0 top-[7px] h-0.5 rounded-full bg-white/50"
-            />
-            <span
-              aria-hidden="true"
-              className="absolute left-0 top-[7px] h-0.5 w-1/5 rounded-full bg-white transition-transform duration-300 ease-out"
-              style={{ transform: `translateX(${activeImage * 100}%)` }}
-            />
-            <div className="absolute inset-0 flex">
-              {featureImages.map((_, index) => (
+          <div className="flex items-center gap-2">
+            {Array.from({ length: galleryDotCount }, (_, index) => {
+              const isAvailable = index < featureImages.length;
+
+              return (
                 <button
                   key={index}
                   type="button"
-                  onClick={() => setActiveImage(index)}
+                  onClick={() => isAvailable && setActiveImage(index)}
+                  disabled={!isAvailable}
                   aria-label={`Show image ${index + 1}`}
                   aria-current={activeImage === index ? "true" : undefined}
-                  className="z-10 flex-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className={`h-2.5 w-2.5 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                    activeImage === index && isAvailable
+                      ? "bg-white"
+                      : isAvailable
+                        ? "bg-white/60"
+                        : "bg-white/25"
+                  }`}
                 />
-              ))}
-            </div>
+              );
+            })}
           </div>
         </div>
       </div>
