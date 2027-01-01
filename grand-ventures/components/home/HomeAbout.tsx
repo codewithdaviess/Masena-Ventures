@@ -94,6 +94,8 @@ export default function HomeWhatWeDo() {
         </div>
 
         <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-7 text-muted-foreground">
+          The experiences and travel options listed hear spans not only in Victoria Falls 
+          but all around Zimbabwe and across borders Zambia, Botswana and Namibia within the Okavango region.
           From guided tours of Victoria Falls and multi-day safaris to adventure
           activities, transfers, and travel planning, we connect you with trusted
           local providers and personalised support to make your journey memorable.
