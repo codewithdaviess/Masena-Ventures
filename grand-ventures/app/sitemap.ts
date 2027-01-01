@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { experienceCategories } from "@/app/experiences/experience-categories";
 import { destinations } from "@/data/destinations";
 import { publishedExperiences } from "@/data/experiences";
+import { transfers } from "@/data/transfers";
 import { SITE_CONTENT_UPDATED_AT, SITE_URL } from "@/lib/site";
 
 const publicRoutes = [
@@ -27,6 +28,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: experience.updatedAt ?? SITE_CONTENT_UPDATED_AT,
     images: [new URL(experience.image, SITE_URL).toString()],
   }));
+  const transferRoutes = transfers.map((transfer) => ({
+    route: `/transfers/${transfer.slug}`,
+    lastModified: SITE_CONTENT_UPDATED_AT,
+  }));
   const destinationRoutes = destinations.map((destination) => ({
     route: `/destinations/${destination.slug}`,
     images: [new URL(destination.image, SITE_URL).toString()],
@@ -49,6 +54,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       route,
       lastModified,
       images,
+      priority: 0.9,
+    })),
+    ...transferRoutes.map(({ route, lastModified }) => ({
+      route,
+      lastModified,
       priority: 0.9,
     })),
   ];

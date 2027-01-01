@@ -147,6 +147,10 @@ export const experienceMediaBySlug: Record<string, ExperienceMedia> = {
     images: ["/images/experiences/air.jpg"],
     alt: "Scenic flight over Victoria Falls and the Zambezi landscape",
   },
+  "zambia-25-minute-microlight-flight": {
+    images: ["/images/experiences/air.jpg"],
+    alt: "Scenic microlight flight over Victoria Falls and the Zambezi landscape",
+  },
   "victoria-falls-wildlife-safari-experience": numberedGallery(
     "experience-safari",
     7,
@@ -201,6 +205,14 @@ export const experienceMediaBySlug: Record<string, ExperienceMedia> = {
   "victoria-falls-guided-walking-tour": {
     images: ["/images/experiences/guided-tour-01.jpeg"],
     alt: "Visitors exploring Victoria Falls on a guided walking tour",
+  },
+  "simunye-theatre-experience": {
+    images: ["/images/experiences/tours.jpeg"],
+    alt: "Cultural theatre and entertainment experience in Victoria Falls",
+  },
+  "bamba-tram-sunrise-run": {
+    images: ["/images/experiences/tours.jpeg"],
+    alt: "Scenic sunrise tram experience around Victoria Falls",
   },
 };
 

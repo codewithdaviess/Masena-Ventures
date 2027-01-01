@@ -8,7 +8,7 @@ export type Transfer = {
   category: TransferCategory;
   location: string;
   tags: string[];
-  price: number | null;
+  price: string;
   priceUnit: "vehicle";
 };
 
@@ -19,7 +19,7 @@ export const transfers: Transfer[] = [
     category: "Airport transfers",
     location: "Victoria Falls",
     tags: ["Airport transfer", "Private"],
-    price: 40,
+    price: "$40 (1–4 passengers) · $15 per passenger (5+ passengers)",
     priceUnit: "vehicle",
   },
   {
@@ -28,7 +28,7 @@ export const transfers: Transfer[] = [
     category: "Private and cross-border transfers",
     location: "Victoria Falls to Livingstone",
     tags: ["Private", "Cross-border"],
-    price: null,
+    price: "Contact us for current pricing",
     priceUnit: "vehicle",
   },
   {
@@ -37,16 +37,7 @@ export const transfers: Transfer[] = [
     category: "Private and cross-border transfers",
     location: "Victoria Falls to Kazungula Border",
     tags: ["Private", "Cross-border"],
-    price: 150,
-    priceUnit: "vehicle",
-  },
-  {
-    slug: "zazu-private-airport-cross-border-transfer",
-    name: "Zazu Private Airport & Cross-Border Transfer",
-    category: "Private and cross-border transfers",
-    location: "To be confirmed",
-    tags: ["Airport transfer", "Private", "Cross-border"],
-    price: null,
+    price: "$160 (1–4 passengers) · $40 per passenger (5+ passengers)",
     priceUnit: "vehicle",
   },
 ];

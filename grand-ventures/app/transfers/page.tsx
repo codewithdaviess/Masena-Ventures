@@ -27,11 +27,11 @@ export default function TransfersPage() {
         reviewCount: 0,
         location: transfer.location,
         duration: "To be confirmed",
-        price: transfer.price === null ? "To be confirmed" : `$${transfer.price} per vehicle`,
+        price: transfer.price,
         image: "/images/placeholders/experience-placeholder.svg",
         imageAlt: "Transfer details coming soon",
         description:
-          "Route details, availability and pricing for this transfer have not yet been confirmed. Contact us for current information.",
+          "Private transfer with passenger-based pricing. Contact us to confirm availability and arrange your journey.",
         tags: transfer.tags,
       },
     ]),
@@ -63,8 +63,8 @@ export default function TransfersPage() {
                     <ExperienceCard
                       key={transfer.slug}
                       experience={transferCards[transfer.slug]}
-                      href="/contact"
-                      actionLabel="Ask about transfer"
+                      href={`/transfers/${transfer.slug}`}
+                      actionLabel="View transfer"
                       showReviewSummary={false}
                       linkTags={false}
                     />

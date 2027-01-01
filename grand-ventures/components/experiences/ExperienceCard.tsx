@@ -35,6 +35,7 @@ export default function ExperienceCard({
   showReviewSummary = true,
   linkTags = true,
 }: ExperienceCardProps) {
+  const displayDuration = experience.duration.replace(/^approximately\s*/i, "");
   const detailHref =
     href ??
     (breadcrumbCategory
@@ -84,7 +85,7 @@ export default function ExperienceCard({
               Duration
             </dt>
             <dd className="mt-1 text-xs font-medium text-primary">
-              {experience.duration}
+              {displayDuration}
             </dd>
           </div>
           <div className="col-span-2">
