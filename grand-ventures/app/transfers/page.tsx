@@ -52,10 +52,20 @@ export default function TransfersPage() {
           gtag('js', new Date());
         `}
       </Script>
+      <Script
+        src="https://elfsightcdn.com/platform.js"
+        strategy="afterInteractive"
+      />
       <RouteHeader
         title="Transfers"
         description="Browse the airport, private and cross-border transfer options currently listed. Routes, schedules, vehicle details, availability and prices must be confirmed with our team before travel."
       />
+      <div className="mx-auto w-full max-w-7xl px-5 pt-8 sm:px-8 lg:px-12">
+        <div
+          className="elfsight-app-9b6104aa-28ac-4909-89b3-c6898f289c2d"
+          data-elfsight-app-lazy
+        />
+      </div>
       <section
         aria-label="Available transfer categories"
         className="mx-auto w-full max-w-7xl px-5 py-14 sm:px-8 sm:py-18 lg:px-12"

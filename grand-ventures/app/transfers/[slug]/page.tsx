@@ -44,13 +44,14 @@ export default async function TransferPage({ params }: TransferPageProps) {
   }
 
   const path = `/transfers/${transfer.slug}`;
-  const description = `Arrange a private ${transfer.name.toLowerCase()} with Masena Grand Ventures. We can confirm availability, vehicle details, schedules and the final price for your travel dates.`;
+  const serviceLabel = transfer.priceUnit === "person" ? "Town tour" : "Private transfer";
+  const description = `Arrange a ${transfer.name.toLowerCase()} with Masena Grand Ventures. We can confirm availability, ${transfer.priceUnit === "person" ? "tour details" : "vehicle details, schedules"} and the final price for your travel dates.`;
   const transferJsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
     name: transfer.name,
     description,
-    serviceType: "Private transfer",
+    serviceType: serviceLabel,
     areaServed: transfer.location,
     provider: {
       "@type": "TravelAgency",
@@ -104,7 +105,7 @@ export default async function TransferPage({ params }: TransferPageProps) {
               Transfer type
             </dt>
             <dd className="mt-2 text-sm font-medium text-primary">
-              Private / passenger-based pricing
+              {serviceLabel} / passenger-based pricing
             </dd>
           </div>
           <div>
