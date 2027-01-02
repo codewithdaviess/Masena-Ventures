@@ -6,6 +6,7 @@ import ExperienceBooking from "@/components/experiences/ExperienceBooking";
 import ExperienceBreadcrumbs from "@/components/experiences/ExperienceBreadcrumbs";
 import ExperienceEnquiry from "@/components/experiences/ExperienceEnquiry";
 import ExperienceGallery from "@/components/experiences/ExperienceGallery";
+import ExperienceItinerary from "@/components/experiences/ExperienceItinerary";
 import ExperienceSections from "@/components/experiences/ExperienceSections";
 import JsonLd from "@/components/seo/JsonLd";
 import { publishedExperiences } from "@/data/experiences";
@@ -109,10 +110,15 @@ export default async function ExperiencePage({
             description={experience.description}
           />
           <ExperienceSections experience={experience} />
+          {experience.itinerary.length > 0 && (
+            <ExperienceItinerary items={experience.itinerary} />
+          )}
         </div>
         <aside className="lg:col-span-1">
           <div className="self-start lg:sticky lg:top-24">
             <ExperienceEnquiry
+              title={experience.title}
+              duration={experience.duration}
               minimumPassengers={experience.minimumPassengers}
             />
           </div>

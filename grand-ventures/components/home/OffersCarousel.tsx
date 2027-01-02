@@ -1,235 +1,52 @@
-"use client";
-
 import Image from "next/image";
-import { Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { offers, type BadgeTone } from "@/data/offers";
-
-const badgeToneClasses: Record<BadgeTone, string> = {
-  green: "bg-brand-green text-white",
-  gold: "bg-amber-300 text-[#10251f]",
-  blue: "bg-brand-blue text-white",
-  orange: "bg-orange-700 text-white",
-};
-
-function OfferCards({ duplicate = false }: { duplicate?: boolean }) {
-  return (
-    <div
-      className="home-offers-group"
-      aria-hidden={duplicate ? "true" : undefined}
-      inert={duplicate}
-    >
-      {offers.map((offer) => (
-        <article className="home-offer-card group" key={offer.title}>
-          <Image
-            src={offer.image}
-            alt={offer.imageAlt}
-            fill
-            draggable={false}
-            sizes="(max-width: 24rem) calc(100vw - 2rem), 22rem"
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
-          />
-          <span
-            className={`absolute left-4 top-4 z-10 rounded-sm px-4 py-2 text-[11px] font-bold uppercase tracking-wider shadow-sm ${badgeToneClasses[offer.badgeTone]}`}
-          >
-            {offer.badge}
-          </span>
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-linear-to-t from-black/85 via-black/25 to-black/5"
-          />
-          <div className="relative z-10 flex h-full flex-col justify-end p-6 text-white sm:p-7">
-            <p className="mt-1 text-xs font-regular uppercase tracking-[0.12em] text-white/75">
-              {offer.duration}
-            </p>
-            <h3 className="mt-1 text-lg font-bold leading-tight sm:text-lg">
-              {offer.title}
-            </h3>
-            <p className="mt-1 text-base font-medium text-white/85">
-              {offer.price}
-            </p>
-          </div>
-        </article>
-      ))}
-    </div>
-  );
-}
+import Link from "next/link";
 
 export default function OffersCarousel() {
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const loopWidthRef = useRef(0);
-  const activePointerRef = useRef<number | null>(null);
-  const isInteractingRef = useRef(false);
-  const dragRef = useRef<{
-    pointerId: number;
-    startX: number;
-    startScrollLeft: number;
-  } | null>(null);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [isDragging, setIsDragging] = useState(false);
-
-  useEffect(() => {
-    const motionPreference = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    );
-    const syncMotionPreference = () => {
-      setIsPlaying(!motionPreference.matches);
-    };
-
-    syncMotionPreference();
-    motionPreference.addEventListener("change", syncMotionPreference);
-    return () =>
-      motionPreference.removeEventListener("change", syncMotionPreference);
-  }, []);
-
-  useEffect(() => {
-    const viewport = viewportRef.current;
-    const track = trackRef.current;
-    if (!viewport || !track) return;
-
-    let frameId = 0;
-    let previousTime: number | null = null;
-
-    const normalizeScrollPosition = () => {
-      const loopWidth = loopWidthRef.current;
-      if (loopWidth <= 0) return;
-
-      let scrollLeft = viewport.scrollLeft;
-      if (scrollLeft <= 0) {
-        scrollLeft = loopWidth * 2 - 1;
-      } else {
-        while (scrollLeft >= loopWidth * 2) {
-          scrollLeft -= loopWidth;
-        }
-      }
-
-      if (scrollLeft !== viewport.scrollLeft) {
-        viewport.scrollLeft = scrollLeft;
-      }
-    };
-
-    const measureLoopWidth = () => {
-      const nextWidth = track.scrollWidth / 3;
-      if (nextWidth <= 0) return;
-
-      const previousWidth = loopWidthRef.current;
-      if (previousWidth === 0) {
-        viewport.scrollLeft = nextWidth;
-      } else if (Math.abs(previousWidth - nextWidth) > 1) {
-        const progress =
-          (((viewport.scrollLeft - previousWidth) % previousWidth) +
-            previousWidth) %
-          previousWidth /
-          previousWidth;
-        viewport.scrollLeft = nextWidth * (1 + progress);
-      }
-
-      loopWidthRef.current = nextWidth;
-      normalizeScrollPosition();
-    };
-
-    const handleScroll = () => normalizeScrollPosition();
-    const resizeObserver = new ResizeObserver(measureLoopWidth);
-    resizeObserver.observe(track);
-    viewport.addEventListener("scroll", handleScroll, { passive: true });
-    measureLoopWidth();
-
-    const animate = (time: number) => {
-      if (previousTime !== null && !isInteractingRef.current) {
-        viewport.scrollLeft += (time - previousTime) * 0.035;
-        normalizeScrollPosition();
-      }
-      previousTime = time;
-      frameId = window.requestAnimationFrame(animate);
-    };
-
-    if (isPlaying) {
-      frameId = window.requestAnimationFrame(animate);
-    }
-
-    return () => {
-      window.cancelAnimationFrame(frameId);
-      resizeObserver.disconnect();
-      viewport.removeEventListener("scroll", handleScroll);
-    };
-  }, [isPlaying]);
-
-  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    activePointerRef.current = event.pointerId;
-    isInteractingRef.current = true;
-    setIsPlaying(false);
-    setIsDragging(true);
-
-    if (event.pointerType !== "mouse" || event.button !== 0) return;
-    dragRef.current = {
-      pointerId: event.pointerId,
-      startX: event.clientX,
-      startScrollLeft: event.currentTarget.scrollLeft,
-    };
-    event.currentTarget.setPointerCapture(event.pointerId);
-  };
-
-  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    const drag = dragRef.current;
-    if (!drag || drag.pointerId !== event.pointerId) return;
-    event.currentTarget.scrollLeft =
-      drag.startScrollLeft + drag.startX - event.clientX;
-  };
-
-  const handlePointerEnd = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (activePointerRef.current !== event.pointerId) return;
-    activePointerRef.current = null;
-    dragRef.current = null;
-    isInteractingRef.current = false;
-    setIsDragging(false);
-  };
-
   return (
     <section
       aria-labelledby="home-offers-heading"
-      className="w-full overflow-hidden py-14 text-white sm:py-16"
+      className="w-full px-5 py-14 sm:px-8 sm:py-16 lg:px-12"
     >
-      <header className="mx-auto mb-10 w-full max-w-7xl px-5 text-left sm:px-8 lg:px-12">
-        <h2
-          id="home-offers-heading"
-          className="text-lg font-bold text-foreground sm:text-2xl"
-        >
-          Offers &amp; tailor-made packages
-        </h2>
-        <p className="mt-3 text-sm font-medium text-secondary">
-          Find inspiration for your Victoria Falls journey.
-        </p>
-        <button
-          type="button"
-          aria-label={`${isPlaying ? "Pause" : "Play"} offers carousel`}
-          onClick={() => setIsPlaying((playing) => !playing)}
-          className="mt-5 inline-flex items-center gap-2 rounded-sm border border-brand-blue px-3 py-2 text-sm font-medium text-brand-blue transition-colors hover:bg-brand-blue/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
-        >
-          {isPlaying ? (
-            <Pause aria-hidden="true" size={16} />
-          ) : (
-            <Play aria-hidden="true" size={16} />
-          )}
-          {isPlaying ? "Pause" : "Play"}
-        </button>
-      </header>
-      <div
-        role="region"
-        aria-label="Offers and tailor-made travel packages"
-        aria-roledescription="carousel"
-        tabIndex={0}
-        className={`home-offers-viewport${isPlaying ? " is-playing" : ""}${isDragging ? " is-interacting" : ""}`}
-        ref={viewportRef}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerEnd}
-        onPointerCancel={handlePointerEnd}
-      >
-        <div ref={trackRef} className="home-offers-track">
-          <OfferCards />
-          <OfferCards duplicate />
-          <OfferCards duplicate />
+      <div className="mx-auto w-full max-w-7xl">
+        <div className="relative min-h-[420px] overflow-hidden rounded-xs sm:min-h-[500px]">
+          <Image
+            src="/images/experiences/victoria-falls-adventure-escape.webp"
+            alt="Victoria Falls adventure experiences and scenery"
+            fill
+            sizes="(min-width: 1280px) 1216px, 100vw"
+            className="object-cover"
+          />
+          <div aria-hidden="true" className="absolute inset-0 bg-black/45" />
+          <div className="relative z-10 flex min-h-[420px] max-w-2xl flex-col justify-center px-6 py-12 text-white sm:min-h-[500px] sm:px-12 lg:px-16">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-white/80">
+              Multi-day journeys
+            </p>
+            <h2
+              id="home-offers-heading"
+              className="mt-4 text-3xl font-semibold leading-tight sm:text-5xl"
+            >
+              Go beyond a single experience.
+            </h2>
+            <p className="mt-5 max-w-xl text-base leading-7 text-white/90 sm:text-lg">
+              Discover curated multi-day escapes and tailor-made packages that
+              bring together Victoria Falls, the Zambezi, safari destinations,
+              accommodation and seamless transfers.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/offers"
+                className="rounded-xs bg-white px-5 py-3 text-sm font-semibold text-primary hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                View packages
+              </Link>
+              <Link
+                href="/tailor-made-packages"
+                className="rounded-xs border border-white px-5 py-3 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Create your own journey
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </section>

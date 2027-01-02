@@ -17,6 +17,7 @@ export type PromotionalBadge =
 export type BadgeTone = "green" | "gold" | "blue" | "orange";
 
 export type Offer = {
+  slug: string;
   title: string;
   duration: string;
   price: string;
@@ -29,6 +30,7 @@ export type Offer = {
 
 export const offers: Offer[] = [
   {
+    slug: "victoria-falls-adventure-escape",
     title: "Victoria Falls Adventure Escape",
     duration: "4 days / 3 nights",
     price: "$499 per person",
@@ -39,6 +41,7 @@ export const offers: Offer[] = [
     destinationSlugs: ["victoria-falls"],
   },
   {
+    slug: "victoria-falls-chobe",
     title: "Victoria Falls & Chobe",
     duration: "4 days / 3 nights",
     price: "$699 per person",
@@ -49,6 +52,7 @@ export const offers: Offer[] = [
     destinationSlugs: ["victoria-falls", "chobe"],
   },
   {
+    slug: "hwange-wildlife-journey",
     title: "Hwange Wildlife Journey",
     duration: "4 days / 3 nights",
     price: "$549 per person",
@@ -59,6 +63,7 @@ export const offers: Offer[] = [
     destinationSlugs: ["hwange"],
   },
   {
+    slug: "zambezi-river-moments",
     title: "Zambezi River Moments",
     duration: "4 days / 3 nights",
     price: "$299 per person",
